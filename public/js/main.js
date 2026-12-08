@@ -7,7 +7,7 @@
   /* ---------- Konfiguration ---------- */
   // Hier Webinar-Link, Hinweis-Banner, Live-Event und Extra-Links einstellen.
   const DEFAULTS = {
-    // Julians Werbelink zum Live-Event von Jacky und Julez (von ihm am 19.11.2026). An
+    // Julians Werbelink zum Live-Event von Jacky und Julez (von ihm am 08.12.2026). An
     // utm_source hängt die Zuordnung zu ihm, das bleibt immer gleich. Nur utm_content tauscht
     // eventUrl() je Knopf aus (Briefing 19.11.2026), damit man sieht, welcher Knopf klickt.
     webinarUrl:
@@ -18,11 +18,12 @@
     // Ohne eigenen Hinweis zeigt der Streifen bei einem Live-Event von selbst den Termin.
     note: "",
     noteActive: false,
-    // Live-Event am Samstag, 21.11.2026, 11:00 Uhr (Termin von der Event-Seite gelesen).
+    // Live-Event am Sonntag, 13.12.2026, 11:00 Uhr (Termin von Julian am 08.12.2026, die
+    // Event-Seite war wegen der Bot-Prüfung von Vercel nicht lesbar). Davor: 21.11.2026.
     eventActive: true,
     // Startzeit IMMER mit Zeitzone eintragen, sonst rechnet jeder Besucher in seiner
     // eigenen: Sommerzeit "+02:00", Winterzeit "+01:00" (Umstellung am 25.10.2026).
-    eventDate: "2026-11-21T11:00:00+01:00",
+    eventDate: "2026-12-13T11:00:00+01:00",
     // So viele Minuten nach dem Start bleibt die Anmeldung noch stehen ("Jetzt live
     // dazukommen"), dann schaltet die Seite von selbst zurück und der Link ist weg.
     // Julian, 19.11.2026: so lange, wie das Event dauert, also ungefähr zwei Stunden
@@ -326,10 +327,14 @@
         $("#cdHours").textContent = std;
         $("#cdMins").textContent = min;
         $("#cdSecs").textContent = sek;
-        // derselbe Countdown im Streifen unten: "startet in 1 Tag 21:45:12" (2 Tagen …)
+        // derselbe Countdown im Streifen unten: "startet in 1 Tag 21:45:12", ab zwei Tagen
+        // am Computer "startet in 2 Tagen …", am Handy "noch 2 Tage …"
         const barTimer = document.getElementById("announceTimer");
         if (barTimer)
-          barTimer.textContent = (tage ? tage + (tage === 1 ? " Tag " : " Tagen ") : "") + std + ":" + min + ":" + sek;
+          barTimer.innerHTML =
+            (tage === 0 ? "" : tage === 1 ? "1 Tag " :
+              tage + '<span class="announce__long"> Tagen </span><span class="announce__short"> Tage </span>') +
+            std + ":" + min + ":" + sek;
       };
       tick();
       cdTimer = setInterval(tick, 1000);

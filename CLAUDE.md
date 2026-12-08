@@ -358,11 +358,13 @@ Julian wollte die Seite durchgängig in Bewegung, im Stand und beim Hoch- und Ru
   **Nicht zu viel erklären:** Julian: „Wenn man zu viel erklärt, macht man sich
   angreifbar.“ Darum ist die Frage „Was hast du davon?“ wieder raus.
 
-- **Live-Event (Stand 19.11.2026):** Eingetragen ist das Live-Event von Jacky und Julez am
+- **Live-Event (Stand 08.12.2026):** Eingetragen ist das Live-Event von Jacky und Julez am
+  Sonntag, 13.12.2026, 11:00 Uhr (Termin von Julian am 08.12.2026, neuer Werbelink auf
+  `secretbusiness.live/online/` mit `utm_campaign=webinar-2026-12-13`). Das vorige war am
   Samstag, 21.11.2026, 11:00 Uhr (so nennt Julian es, nie „das erste“). Läuft eins, ist es
-  immer das erste Ziel (Julian, 12.11.2026: es verkauft stärker), sonst das Video. Termin und
-  Fakten stammen von der Event-Seite `secretbusiness.live` (dort „Kostenloser Live Workshop
-  mit Jacky & Julez“): ungefähr zwei Stunden, kostenloses Ticket mit PDF-Workbook, Anmeldung
+  immer das erste Ziel (Julian, 12.11.2026: es verkauft stärker), sonst das Video. Die
+  Fakten stammen von der Event-Seite zum 21.11.2026 (dort „Kostenloser Live Workshop
+  mit Jacky & Julez“), Julian wollte den Countdown für den 13.12. „so wie beim letzten Mal“: ungefähr zwei Stunden, kostenloses Ticket mit PDF-Workbook, Anmeldung
   mit Vorname und E-Mail, Zugangsdaten per Mail. **Die Aufzeichnung gibt es dort nur im
   bezahlten Ticket**, deshalb die Aufzeichnung gar nicht erwähnen (`eventReplay` bleibt
   leer), das bezahlte Ticket nicht nennen und keinen Preis. Stattdessen: „Plan dir ungefähr
@@ -380,8 +382,9 @@ Julian wollte die Seite durchgängig in Bewegung, im Stand und beim Hoch- und Ru
     mit Timer, „damit man sieht, wie lang noch Zeit ist“; der erste Entwurf saß oben und
     glitt beim Scrollen weg). Am Handy links „Kostenloses Live-Event“ und darunter
     „Sa., 11 Uhr · noch 1 Tag 21:45:12“ (am Vortag „morgen“, am Tag selbst „heute“, der
-    Countdown läuft im Sekundentakt mit), rechts der Knopf „Platz sichern* →“. Am Computer
-    eine Zeile mit Jacky und Julez, Datum, Countdown und „Kostenlos Platz sichern* →“. Bis
+    Countdown läuft im Sekundentakt mit, ab zwei Tagen „noch 4 Tage …“), rechts der Knopf
+    „Platz sichern* →“. Am Computer eine Zeile mit Jacky und Julez, Datum, Countdown („startet
+    in 4 Tagen …“) und „Kostenlos Platz sichern* →“. Bis
     380 px Breite sind Schrift und Knopf etwas kleiner, damit die zweite Zeile auch auf
     360-px-Androids nicht umbricht (bei 320 px bricht sie um, das ist in Ordnung). Der Knopf
     führt mit Sternchen direkt zur Anmeldung (`event-leiste`, Briefing 19.11.2026: „Knopf zur
@@ -394,8 +397,8 @@ Julian wollte die Seite durchgängig in Bewegung, im Stand und beim Hoch- und Ru
   - Der Event-Abschnitt steht direkt unter dem Hero mit Datum in Worten, Countdown und
     „Kostenlos Platz sichern*“, der goldene Hero-Knopf heißt „Zum Live-Event ↓“.
   - In `#scb` und im Abschluss ist „Kostenlos Platz sichern*“ der Hauptknopf, davor steht
-    nur eine kurze Faktenzeile in Gold („Live-Event mit Jacky und Julez · Samstag,
-    21. November, 11:00 Uhr · kostenlos“, `offerEventText`, `.offer__steps--facts`),
+    nur eine kurze Faktenzeile in Gold („Live-Event mit Jacky und Julez · Sonntag,
+    13. Dezember, 11:00 Uhr · kostenlos“, `offerEventText`, `.offer__steps--facts`),
     darunter leiser „Oder schau dir zuerst das Video an*“. Vorher stand dort dreimal
     derselbe Absatz (Auftrag „Live-Event-Modus verkaufsstärker“, 19.11.2026). **In
     `#gewartet` bleibt das Video vorne** (`data-event="zweite"`, Julian 19.11.2026: der
@@ -407,10 +410,10 @@ Julian wollte die Seite durchgängig in Bewegung, im Stand und beim Hoch- und Ru
     daraus Umsatz wird, und zwar mit Produkten, die es schon gibt“), Fragen live, zwei
     Stunden, Workbook, kostenfrei eintragen. Der Countdown zeigt „1 Tag“ statt „1 Tage“, bei
     0 Tagen verschwindet das Tage-Feld.
-  - In `#fragen` steht im Event-Modus als erste, offene Frage „Was, wenn ich am Samstag
+  - In `#fragen` steht im Event-Modus als erste, offene Frage „Was, wenn ich am Sonntag
     keine Zeit hab?“ mit dem Verweis aufs Video (`#faqEvent`), danach verschwindet sie von
-    selbst. Keine Aufzeichnung erwähnen. Der Wochentag steht fest im Text, beim nächsten
-    Event anpassen.
+    selbst. Keine Aufzeichnung erwähnen. Der Wochentag kommt seit 08.12.2026 von selbst aus
+    `eventDate`, ohne Skript steht „an dem Tag“ da.
   - Nach dem Event muss die Seite genau so aussehen wie ohne Event. Am 19.11.2026 geprüft:
     sichtbarer Text, Links und Höhe der Startseite nach dem Event Zeichen für Zeichen gleich
     wie vorher (Handy und Computer). **In den Event-Texten nie
@@ -423,18 +426,20 @@ Julian wollte die Seite durchgängig in Bewegung, im Stand und beim Hoch- und Ru
     Fragen und wäre sonst eine Überraschung), bis Julian es anders sagt. Dauer, Workbook und Aufzeichnung stehen nur im Event-Abschnitt (nichts
     doppelt). Der Absatz im Abschluss bleibt Julians Echo, er wird nicht mehr ausgetauscht.
   - Ab dem Start „WIR SIND LIVE“ und „Jetzt live dazukommen*“. Zwei Stunden nach dem Start
-    (am 21.11.2026 um 13:00 Uhr) schaltet alles von selbst zurück, auch bei offener Seite,
+    (am 13.12.2026 um 13:00 Uhr) schaltet alles von selbst zurück, auch bei offener Seite,
     und kein Event-Link ist mehr zu sehen.
   **Briefing vom 19.11.2026** (aus Julians anderem Chat): umgesetzt bis auf „Vorname und
   E-Mail“ vor dem Klick, das hat Julian ausdrücklich abgelehnt. Die 120 Minuten Dauer hat er
   übernommen. Zwei Texte im Event-Modus sind Entwürfe aus Julians Sätzen, die er noch
-  abnimmt: der erste Satz im Event-Abschnitt und die Antwort auf „Was, wenn ich am Samstag
+  abnimmt: der erste Satz im Event-Abschnitt und die Antwort auf „Was, wenn ich am Sonntag
   keine Zeit hab?“. Ebenfalls aus dem Briefing, als Beobachtung für Julian: Die
   Event-Seite spricht durchgehend Frauen an, Julians Zielgruppe sind vor allem
   Familienväter; ob er das auf seiner Seite auffängt, entscheidet er.
-  Nach dem Event muss nichts aufgeräumt werden. Fürs nächste: `webinarUrl`, `eventDate` und
-  die zwei Sätze anpassen und die Event-Seite neu lesen (sie ist aus der Cloud-Umgebung
-  gesperrt, lesen geht über den Apify-Connector, `apify--web-fetch` mit `wait`). **Nicht
+  Nach dem Event muss nichts aufgeräumt werden. Fürs nächste: `webinarUrl` und `eventDate`
+  anpassen, die Texte gegen die Event-Seite prüfen. Seit 08.12.2026 zeigt die Event-Seite
+  automatischen Abrufen nur die Bot-Prüfung von Vercel („Vercel Security Checkpoint“,
+  HTTP 429), der Apify-Connector ist nicht mehr verbunden. Nicht darum herumarbeiten,
+  Termin und Fakten bei Julian erfragen (Screenshot der Event-Seite). **Nicht
   übernehmen** von der Event-Seite: „3771 Menschen zu erfolgreichen Secret Creatorn
   gemacht“, die Erfahrungsberichte, „ohne dein Gesicht“ als Aussage über Julian, „Wir
   übernehmen 90 %“. Dass man im Live-Event Fragen stellen kann und sie beantwortet werden,

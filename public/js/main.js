@@ -11,7 +11,7 @@
     // utm_source hängt die Zuordnung zu ihm, das bleibt immer gleich. Nur utm_content tauscht
     // eventUrl() je Knopf aus (Briefing 19.11.2026), damit man sieht, welcher Knopf klickt.
     webinarUrl:
-      "https://secretbusiness.live/?utm_source=recsJErrJAYNx46PE&utm_medium=affiliate&utm_campaign=webinar-2026-11-21&utm_content=instagram-bio&utm_term=organic",
+      "https://secretbusiness.live/online/?utm_source=recsJErrJAYNx46PE&utm_medium=affiliate&utm_campaign=webinar-2026-12-13&utm_content=instagram-story&utm_term=organic",
     // Live-Event-Abschnitt auch ohne Termin anzeigen. eventActive: true zeigt ihn von selbst.
     webinarActive: false,
     // Eigener Hinweis im goldenen Streifen unten (z. B. "Das Live-Event startet heute früher").
@@ -222,8 +222,13 @@
     webinarSec.hidden = !(c.webinarActive || c.eventActive);
     // Link im Hinweis-Banner zeigt sonst ins Leere
     $("#announceLink").hidden = webinarSec.hidden;
-    // Frage „Was, wenn ich am Samstag keine Zeit hab?“ nur, solange ein Event dasteht
+    // Frage „Was, wenn ich am Sonntag keine Zeit hab?“ nur, solange ein Event dasteht. Der
+    // Wochentag kommt aus eventDate, dann muss man ihn beim nächsten Event nicht anfassen.
     $("#faqEvent").hidden = !c.eventActive;
+    if (!isNaN(eventStart)) {
+      const wochentag = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "long" }).format(eventStart);
+      $("#faqEventFrage").textContent = "Was, wenn ich am " + wochentag + " keine Zeit hab?";
+    }
     // Werbehinweis ganz unten: wer das Live-Event veranstaltet, nur solange eins dasteht
     $("#werbehinweisEvent").hidden = webinarSec.hidden;
 

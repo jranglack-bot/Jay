@@ -203,7 +203,11 @@ Repo-Wurzel, baut es als **Vite**-App und veröffentlicht, was auf `main` liegt.
   hab.“ (Julians Satz aus Kapitel 04, fließt beim Scrollen herein, `data-flow`), darunter
   sein eigener Kontrast statt künstlichem Druck: über ein Jahr gezögert, dann einen Monat
   nach dem Start der erste Verkauf.
-- **Der Funnel ist ein Test, kein Video.** `FUNNEL_URL` führt auf einen Eignungstest
+- **Der Funnel ist ein Test, kein Video.** `FUNNEL_URL` ist seit 20.12.2026 Julians Werbelink
+  `go.thesecretcreators.com/startehier-a/` (an `utm_source` und `aff` hängt die Zuordnung zu
+  ihm), vorher `julians-way.de/videotraining`. Er steht auch ohne Skript in den sechs
+  Knöpfen in `index.html`, bei einem neuen Link beide Stellen tauschen. Die Fakten unten
+  stammen vom alten Link: Er führte auf einen Eignungstest
   (Seitentitel dort „Kostenloser Eignungstest“, anderes Design). Am 12.11.2026 durchgeklickt:
   sechs Klickfragen (Beruf, Zufriedenheit, Alter, Bereitschaft, Stunden pro Woche, gewünschter
   Nebenverdienst), laut Funnel „weniger als 2 Minuten“, danach Vorname und E-Mail, erst dann
@@ -231,7 +235,9 @@ Repo-Wurzel, baut es als **Vite**-App und veröffentlicht, was auf `main` liegt.
   passt, kannst du dich für ein persönliches Gespräch entscheiden. Dann ruft dich
   jemand vom Team an …“ (Julian, 25.09.2026). Nie „wir rufen dich an“, und eine
   Antwort nicht mit „Nur wenn du das möchtest“ beginnen lassen.
-- Messung ohne Cookies: jeder Werbelink hängt ein eigenes `utm_content` an. Zu den Fragen
+- Messung ohne Cookies: jeder Werbelink bekommt ein eigenes `utm_content` (`mitKnopf()` in
+  `public/js/main.js` ersetzt nur diesen Wert, Julians Links bringen `sonstiges` oder
+  `instagram-story` mit, der Rest bleibt). Zu den Fragen
   und zum Video (`funnelUrl()`): `scb`, `geschichte` (Block `#gewartet`), `abschluss`. Im
   Live-Event-Modus ist das Video nur die zweite Möglichkeit unter dem Knopf: `scb-event`,
   `geschichte-event`, `abschluss-event`. Anmeldung zum Live-Event (`eventUrl()`): `event`

@@ -38,18 +38,14 @@
     eventReplay: "",
     links: [],
   };
+  // Julians Werbelink zu den Fragen und zum Video (von ihm am 20.12.2026, vorher
+  // julians-way.de/videotraining). An utm_source und aff hängt die Zuordnung zu ihm.
   const FUNNEL_URL =
-    "https://julians-way.de/videotraining/?utm_source=instagram&utm_medium=bio&utm_campaign=julians-way";
-  // Eigener utm_content je Knopf: zeigt in der Auswertung des Funnels, welcher Knopf
-  // die Anmeldungen bringt. Zu den Fragen und zum Video: scb, geschichte, abschluss.
-  // Steht ein Live-Event an, ist das Video nur die zweite Möglichkeit unter dem Knopf:
-  // scb-event, geschichte-event, abschluss-event.
-  const funnelUrl = (knopf) => FUNNEL_URL + "&utm_content=" + knopf;
-  // Anmeldung zum Live-Event, mit eigenem utm_content je Knopf: event (Event-Abschnitt),
-  // event-scb, event-geschichte, event-abschluss, event-leiste (Streifen unten). Steht im
-  // Link schon ein utm_content (Julians Link bringt "instagram-bio" mit), wird nur dieser
-  // eine Wert ersetzt, alles andere bleibt genau so (Briefing 19.11.2026).
-  const eventUrl = (url, knopf) => {
+    "https://go.thesecretcreators.com/startehier-a/?utm_source=recsJErrJAYNx46PE&utm_medium=affiliate&utm_campaign=startehier-a&utm_content=sonstiges&utm_term=organic&aff=recsJErrJAYNx46PE";
+  // Eigener utm_content je Knopf, damit man sieht, welcher Knopf klickt. Steht im Link
+  // schon ein utm_content (Julians Links bringen "sonstiges" oder "instagram-story" mit),
+  // wird nur dieser eine Wert ersetzt, alles andere bleibt genau so (Briefing 19.11.2026).
+  const mitKnopf = (url, knopf) => {
     try {
       const u = new URL(url);
       u.searchParams.set("utm_content", knopf);
@@ -58,6 +54,13 @@
       return url;
     }
   };
+  // Zu den Fragen und zum Video: scb, geschichte, abschluss. Steht ein Live-Event an, ist
+  // das Video nur die zweite Möglichkeit unter dem Knopf: scb-event, geschichte-event,
+  // abschluss-event. Dieselben Links stehen ohne Skript im HTML.
+  const funnelUrl = (knopf) => mitKnopf(FUNNEL_URL, knopf);
+  // Anmeldung zum Live-Event: event (Event-Abschnitt), event-scb, event-geschichte,
+  // event-abschluss, event-leiste (Streifen unten).
+  const eventUrl = mitKnopf;
 
   const $ = (sel) => document.querySelector(sel);
   // CSS-Variable nur schreiben, wenn sich der Wert ändert: spart dem Browser bei jedem

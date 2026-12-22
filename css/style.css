@@ -998,7 +998,7 @@ body.has-announce .explode.is-live .explode__sticky {
   display: none;
   position: absolute;
   right: 12px;
-  top: 12px;
+  top: -1em;
   padding: 0.35em 0.9em;
   border-radius: 6px;
   background: #1e1e1e;

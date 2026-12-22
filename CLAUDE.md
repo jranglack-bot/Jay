@@ -83,11 +83,10 @@ Repo-Wurzel, baut es als **Vite**-App und veröffentlicht, was auf `main` liegt.
   bei ihm läuft, und zeigt, wie das Ganze funktioniert.
 - **Julians eigene Umsatzbelege (seit 13.11.2026):** erlaubt sind nur seine eigenen, mit
   sichtbarem Betrag, je Stelle genau ein Bild, direkt darunter „mein Ergebnis, kein
-  Versprechen“ und der Aufwand. Auf der Seite stehen zwei, beide in „Mein Weg“:
-  `assets/beleg-erster-verkauf.jpg` (Mail von secret-creators, Provision 1.722,38 €, Kapitel
-  05) und `assets/beleg-auszahlung.jpg` (Mail von ablefy vom 16. März 2026, 2.049,63 €,
-  Kapitel „Heute“). Am Handy als kleine Karte im Gold-Rahmen (höchstens eine halbe
-  Bildschirmhöhe), Antippen vergrößert (`#lightbox`, „Belege vergrößern“ in
+  Versprechen“ und der Aufwand. Auf der Seite stehen zwei, beide groß in `#ergebnisse`:
+  `assets/beleg-erster-verkauf.jpg` (Mail von secret-creators, Provision 1.722,38 €, Februar
+  2026) und `assets/beleg-auszahlung.jpg` (Mail von ablefy vom 16. März 2026, 2.049,63 €).
+  Antippen vergrößert (`#lightbox`, „Belege vergrößern“ in
   `public/js/main.js`). Die Dateien sind ohne EXIF-Daten gespeichert (Handymodell,
   Aufnahmezeit), neue Belege genauso behandeln. **Wird die Seite je mit bezahlter Werbung
   beworben, kommen die Belege vorher raus**, weil Meta dann die Zielseite prüft.
@@ -149,37 +148,27 @@ Repo-Wurzel, baut es als **Vite**-App und veröffentlicht, was auf `main` liegt.
   Programm die Calls zu KI. Bis 13.11.2026 war das der eigene Abschnitt `#gelernt`
   („Woher ich das weiß“), er ist in `#scb` aufgegangen. Der **Look bleibt** schwarz und gold,
   weil er so zum SCB-Funnel passt (Julian, 25.09.2026).
-- **Hero (seit 13.11.2026):** Der Absatz nennt gleich den Grund zu bleiben. Er ist aus
-  Julians Einstieg in „Mein Weg“ gebaut (Job und Gehaltserhöhung), dazu „2025 hat bei uns
-  das Geld ohne Ende gefehlt“ (seine Worte) und der belegte Fakt: Start im Januar 2026,
-  erster Verkauf einen Monat später. Er endet mit „und wie das geht, hab ich im SCB-System
-  gelernt“, damit der goldene Knopf direkt darunter und die Überschrift von `#scb` flüssig
-  anschließen (Julian, 13.11.2026: der Übergang zum SCB-System fehlte, im Hero kam es nicht
-  vor). **Nie auf Belege verweisen** („die Mail dazu zeig ich dir weiter unten“, „das siehst
-  du an meinen Zahlen“), Julian am 13.11.2026: „Das ist eine Rechtfertigung. Wenn du dich
-  rechtfertigst, hast du verloren.“ Die Belege stehen an ihrer Stelle in der Geschichte und
-  werden nirgends angekündigt. Nicht länger
-  machen: Auf einem kleinen Handy (375 × 667) muss der goldene Knopf noch im ersten
-  Bildschirm stehen, das sind höchstens zehn Zeilen. Goldener Knopf „Was ist das SCB-System? ↓“ (`#scb`), zweiter Knopf „Erst meine
-  Geschichte ↓“ (`#weg`). `meta description` und `og:description` sagen dasselbe, die
-  Vorschau in Instagram-DMs ist oft der erste Eindruck. **Überschriften und erste Sätze nie
-  neu erfinden**, nur aus Sätzen bauen, die schon von Julian sind.
+- **Hero (seit 22.12.2026):** Julians Gesicht, eine Aussage, ein Knopf. Überschrift „Ich
+  möchte meinen Kindern die Welt zeigen.“ (sein Satz vom 22.12.2026), kein Job-Frust als
+  Aufhänger (Julian, 17.11.2026). Goldener Knopf „Zeig mir, wie das geht ↓“ (`#scb`), der Text
+  steht in `index.html` und in `applyConfig`. Das Foto `assets/julian-hero-nah.jpg` ist nur ein
+  Ausschnitt aus `julian-portrait.jpg`, damit die verzerrte Schrift auf Kappe und Pulli nicht
+  zu sehen ist. Der Knopf muss auf 375 × 667 und mit dem Event-Streifen im ersten Bildschirm
+  stehen. **Nie auf Belege verweisen** oder sich rechtfertigen (Julian, 13.11.2026: „Wenn du
+  dich rechtfertigst, hast du verloren.“). `meta description` und `og:description` sagen
+  dasselbe. **Überschriften und erste Sätze nie neu erfinden**, nur aus Sätzen bauen, die
+  schon von Julian sind.
 - **Julian zeigt sein Gesicht.** Er zeigt anderen, wie es auch ohne eigenes
   Gesicht geht. Nie „ohne mein Gesicht zu zeigen“ über Julian schreiben.
-- **Erst erklären, dann anbieten:** Direkt unter dem Hero steht „Was ist das SCB-System?“
-  (`#scb`). Seit 13.11.2026 konkret statt „Schritt für Schritt“ (das schreibt jede
-  Konkurrenzseite): was es ist, was bei Julian den Unterschied gemacht hat (das Team sagt in
-  den Live-Calls, was er an seinen Reels ändern soll), für wen es nichts ist („keine Stunde
-  am Tag“ oder „was von allein läuft“) und der Kasten „Das hab ich dort gelernt“. Darunter
-  ein echter Werbelink mit Ablauf nach dem Klick. Der frühere Angebotskasten `#videotraining`
-  (05.10.2026) bleibt raus. Das Video steht nicht in der Navigation, kein fixierter
-  Handy-Button, Button-Texte sagen ehrlich, wohin sie führen. Als leichtere Optionen gibt es
-  Instagram (@julians.way) und die Anleitungen.
-- **Wer im Video spricht:** „Wie das System genau aufgebaut ist, erklären dir Jacky und
-  Julez im Video, die beiden haben es gebaut.“ steht in `#scb`, im Abschluss fast gleich,
-  jeweils vor dem Knopf. Nur nennen,
-  kein Foto (Julian, 12.11.2026: „nennen ja, zeigen nicht direkt“). Die Firma steht nur im
-  Werbehinweis ganz unten, solange ein Live-Event eingetragen ist.
+- **Erst erklären, dann beweisen, dann anbieten (seit 22.12.2026):** `#scb` sagt kurz, was
+  das SCB-System ist und was Julian dort gelernt hat, ohne Werbelink. Danach stehen seine
+  Belege groß in `#ergebnisse`, und erst dort kommt der erste Werbelink mit „Das siehst du im
+  Video“ und drei Schritten. Das Video steht nicht in der Navigation, kein fixierter
+  Handy-Button, Button-Texte sagen, wohin sie führen.
+- **Wer im Video spricht:** Jacky, sie hat das System mit Julez gebaut. Steht in `#ergebnisse`
+  und im Abschluss vor dem Knopf. Nur nennen, kein Foto (Julian, 12.11.2026: „nennen ja,
+  zeigen nicht direkt“). Die Firma steht nur im Werbehinweis ganz unten, solange ein Live-Event
+  eingetragen ist.
 - **Affiliate-Links kennzeichnen:** Julian bekommt über Video, Live-Event und die Tools eine
   Provision. Werbelinks gibt es seit 13.11.2026 an drei Stellen der Startseite (`#scb`, im
   Block `#gewartet` nach den Zahlen, im Abschluss `#angebot`), dazu im Live-Event-Abschnitt
@@ -203,22 +192,15 @@ Repo-Wurzel, baut es als **Vite**-App und veröffentlicht, was auf `main` liegt.
   hab.“ (Julians Satz aus Kapitel 04, fließt beim Scrollen herein, `data-flow`), darunter
   sein eigener Kontrast statt künstlichem Druck: über ein Jahr gezögert, dann einen Monat
   nach dem Start der erste Verkauf.
-- **Der Funnel ist ein Test, kein Video.** `FUNNEL_URL` führt auf einen Eignungstest
-  (Seitentitel dort „Kostenloser Eignungstest“, anderes Design). Am 12.11.2026 durchgeklickt:
-  sechs Klickfragen (Beruf, Zufriedenheit, Alter, Bereitschaft, Stunden pro Woche, gewünschter
-  Nebenverdienst), laut Funnel „weniger als 2 Minuten“, danach Vorname und E-Mail, erst dann
-  das Video (30 bis 40 Minuten, gehalten von Jacky und Julez), bei Eignung ruft laut Funnel
-  das Team innerhalb von 48 Stunden an. Genau diese Fakten stehen vor jedem Werbelink, an
-  jeder der drei Stellen etwas anders gesagt, weil derselbe Absatz dreimal wortgleich nach
-  Formular klang. In `#scb`: „Nach dem Klick kommen erst mal sechs Fragen zum Anklicken, und
-  da bist du in nicht mal zwei Minuten durch. Danach trägst du deinen Vornamen und deine
-  E-Mail ein und kriegst das Video, das geht ungefähr 30 bis 40 Minuten. Und wenn es für
-  dich passt, kannst du dich danach für ein persönliches Gespräch entscheiden.“ Linktext „Zu den Fragen und zum Video*“, nie nur „Video“ versprechen.
-  Überall „Video“ sagen, nicht mehr „Videotraining“. **Nicht übernehmen** von der
-  Funnel-Seite: Telegram-Bildschirmfotos und „31,5 Tage bis zum ersten Erfolg“
-  (Erfolgsaussagen über andere), „Nur 7 Zugänge verfügbar“ (Verknappung), „ohne dein Gesicht“
-  als Aussage über Julian, und „750+ Teilnehmer“, solange Julian die Zahl nicht bei Jacky und
-  Julez bestätigt hat.
+- **Der Funnel ist ein Test, kein Video.** `FUNNEL_URL` ist seit 20.12.2026 Julians Werbelink
+  `go.thesecretcreators.com/startehier-a/` (an `utm_source` und `aff` hängt die Zuordnung zu
+  ihm). Er steht auch ohne Skript in den sechs Knöpfen in `index.html`, bei einem neuen Link
+  beide Stellen tauschen. Fakten am neuen Link geprüft (22.12.2026): 7 Klickfragen, ungefähr
+  eine Minute, dann Vorname und E-Mail, dann das Video (14:08 Minuten, Jacky spricht). Danach
+  freiwillig die Bewerbung für ein Gespräch. Vor jedem Werbelink stehen drei Schritte
+  (`.offer__steps`). Inhalt des Videos: Vault „Videotraining Inhalt“, nur was dort steht.
+  Linktext „Zu den Fragen und zum Video*“, nie nur „Video“ versprechen, nicht „Videotraining“
+  sagen. **Nicht übernehmen:** Verdienst- und Erfolgszahlen, Verknappung, Teilnehmerzahlen.
 - **Fragen-Abschnitt (`#fragen`):** nur Hürden, die der Besucher bei sich selbst
   sieht (schon mal probiert, Kosten, Anruf, Gesicht, Zeit, Vorwissen). Keine Antworten auf
   Vorwürfe gegen Julian oder das Modell (Schneeball, Network Marketing, „ist das seriös“),
@@ -231,7 +213,9 @@ Repo-Wurzel, baut es als **Vite**-App und veröffentlicht, was auf `main` liegt.
   passt, kannst du dich für ein persönliches Gespräch entscheiden. Dann ruft dich
   jemand vom Team an …“ (Julian, 25.09.2026). Nie „wir rufen dich an“, und eine
   Antwort nicht mit „Nur wenn du das möchtest“ beginnen lassen.
-- Messung ohne Cookies: jeder Werbelink hängt ein eigenes `utm_content` an. Zu den Fragen
+- Messung ohne Cookies: jeder Werbelink bekommt ein eigenes `utm_content` (`mitKnopf()` in
+  `public/js/main.js` ersetzt nur diesen Wert, Julians Links bringen `sonstiges` oder
+  `instagram-story` mit, der Rest bleibt). Zu den Fragen
   und zum Video (`funnelUrl()`): `scb`, `geschichte` (Block `#gewartet`), `abschluss`. Im
   Live-Event-Modus ist das Video nur die zweite Möglichkeit unter dem Knopf: `scb-event`,
   `geschichte-event`, `abschluss-event`. Anmeldung zum Live-Event (`eventUrl()`): `event`
@@ -242,17 +226,14 @@ Repo-Wurzel, baut es als **Vite**-App und veröffentlicht, was auf `main` liegt.
   Julian holt die Zahlen je Messwert bei Jacky und Julez. Erst danach weiter umbauen, sonst
   bleibt jede Änderung geraten. Bei ihnen nachfragen, ob sie `utm_content` am Event-Link
   auswerten können.
-- **Reihenfolge (seit 13.11.2026):** Hero, „Was ist das SCB-System?“ (`#scb`, mit
-  Werbelink), Geschichte (`#weg`, mit beiden Belegen), Zahlen (`#ergebnisse`), „Über ein
-  Jahr hab ich gebraucht …“ (`#gewartet`, mit Werbelink), „So ist ein Reel aufgebaut“
-  (`#aufbau`), „Die Anleitung dazu“
-  (`#anleitungen-start`), „Meine KI-Tools“ (`#ki-tools`), Fragen, Abschluss (`#angebot`).
-  Im Live-Event-Modus steht der Event-Abschnitt direkt unter dem Hero, vor `#scb`. Das hebt
-  Julians Reihenfolge vom 05.10.2026 auf (Anleitungen und Tools früh): Skeptische Besucher
-  klicken über Sympathie und Beweis, und beides steht in der Geschichte. Vorher lagen
-  zwischen Interesse und Geschichte elf Handy-Bildschirme Anleitung und Tools. Die
-  Navigation folgt der Reihenfolge (Das SCB-System, Mein Weg, Fragen, Anleitungen, Meine
-  Tools).
+- **Reihenfolge (seit 22.12.2026):** Hero, `#scb`, Belege und Zahlen (`#ergebnisse`, erster
+  Werbelink), Laufband, Geschichte (`#weg`), `#gewartet` (Werbelink), Fragen, „So ist ein Reel
+  aufgebaut“ (`#aufbau`), Anleitungen mit einem Satz zu den Tools (`#anleitungen-start`),
+  Abschluss (`#angebot`, Werbelink). Im Live-Event-Modus steht der Event-Abschnitt direkt unter
+  dem Hero. Die Navigation folgt der Reihenfolge.
+- **Geschichte `#weg` (seit 22.12.2026):** fünf Szenen, eine je Bildschirm, groß ein Satz,
+  darunter wenige Zeilen. Sie schieben sich beim Scrollen übereinander (nur CSS, `.scene`),
+  die letzte ist hell. Danach das Splitter-Foto. Kapitel 01 (Job) ist raus.
 - **Abschluss (`#angebot`):** Überschrift „DAS KANN DOCH NICHT ALLES SEIN.“ (Julians Satz
   aus Kapitel 01; „SCHAU DIR DAS IN RUHE AN.“ gab keinen Grund). Davor steht in ganzen
   Sätzen: wer im Video spricht, dass Fragen und Video kostenlos sind, und der Ablauf.
@@ -274,29 +255,16 @@ Julian wollte die Seite durchgängig in Bewegung, im Stand und beim Hoch- und Ru
 - **Anleitungen-Block `#anleitungen-start`** direkt danach: vier PDF-Karten fächern beim
   Scrollen auf (`--f`, „Fächer“ in `public/js/main.js`), Knopf „Zu den Anleitungen“. Steht
   außerhalb von `#aufbau`, sonst schiebt er sich über das klebende Handy.
-- **KI-Tools-Szene `#ki-tools`** (330vh, sticky): drei Chips (i10x, Higgsfield, ChatPlace)
-  kreisen ums Handy und docken nacheinander an. i10x schreibt Text, Higgsfield legt per Scan
-  einen neuen Hintergrund in Vulkan-Farben über das Video, ChatPlace zeigt einen Kommentar
-  mit Keyword und schickt die Nachricht mit dem PDF raus. Legende nur mit Julians belegten
-  Einsätzen (wie `tools.html`). Kein Werbelink in der Szene, der Knopf führt auf
-  `tools.html`. Am Handy erscheint der Knopf erst am Ende anstelle der Legende.
+- **KI-Tools-Szene `#ki-tools`** ist seit 22.12.2026 raus, die Tools stehen auf `tools.html`.
 - **Gold-Funken** (`js/sparks.js`): jedes Element mit `data-sparks="hero"` oder `"soft"`
   bekommt eine Leinwand mit aufsteigenden Punkten und Funken mit Schweif, `data-sparks-front`
   legt sie vor den Inhalt (Hero-Foto). Gezeichnet wird nur, was im Bild ist; am Handy
   weniger Teilchen. Ein Element mit `data-sparks` darf nicht `position: static` sein, wenn es
   per Skript sticky wird (sonst setzt das Modul `relative` und das Kleben ist weg).
-- **Hero-Foto** bewegt sich ohne Maus (Julian: die meisten kommen mit dem Handy): langsamer
-  Zoom, Lichtstreifen, Ecken leuchten, Funken davor, leichtes Wandern beim Scrollen. Das
-  Kippen per Maus bleibt nur am Computer. `fetchpriority="high"`, damit es zuerst lädt.
-- **Hero-Foto zoomt am Handy herein (Julian, 06.10.2026):** Nur im Handy-Layout (bis 900 px).
-  Oben steht erst nur der Text; beim Runterscrollen erscheint das Foto groß und leicht
-  durchsichtig über den ganzen Bildschirm, zoomt in seinen Rahmen und ist erst dort klar
-  (fertig, wenn die Fotomitte bei 55 % der Bildschirmhöhe steht). Hochscrollen spielt es
-  rückwärts ab. Das große Foto liegt hinter dem Text (`.hero--zoomfx`), sonst waren die Knöpfe
-  kaum zu lesen. Bewegt wird nur `.portrait__clip`, Rahmen und Funken blenden zum Schluss ein
-  (`--hz-ui`). Code: „Hero-Foto zoomt am Handy“ in `public/js/main.js`.
-- **Goldschrift** (`.grad`): ein heller Glanzstreifen läuft gut sichtbar durch (Julian: der
-  alte Farbwechsel fiel kaum auf).
+- **Hero-Foto** steht seit 22.12.2026 ruhig und läuft in den Hintergrund aus. Der frühere Zoom
+  am Handy (06.10.2026) ist raus, weil das Gesicht jetzt gleich im ersten Bildschirm steht.
+- **Gold nur für Knöpfe und einzelne Wörter** (seit 22.12.2026), damit der Knopf heraussticht.
+  Der Glanzstreifen läuft nur noch im Hero (`.grad--glanz`).
 - **Fließende Überschrift** (`.flowhead`, `data-flow`): große Zeile kommt beim Scrollen von
   links herein, die zweite von rechts. Seit 13.11.2026 im Block `#gewartet` („ÜBER EIN JAHR“
   / „HAB ICH GEBRAUCHT, BIS ICH ANGEFANGEN HAB.“), vorher in „Woher ich das weiß“.

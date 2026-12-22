@@ -18,6 +18,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- Merkt sich, dass Skripte laufen: erst dann blendet das CSS Text beim Scrollen ein -->
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/style.css">
   <!-- Seitensymbol als echte Dateien: Google zeigt eingebettete data-Symbole nicht an
        (vorher Weltkugel in den Suchergebnissen, 05.10.2026). Größen in 48er-Schritten. -->
@@ -97,97 +99,118 @@
   <main id="top">
 
     <!-- ============ HERO ============
-         Umbau 13.11.2026: Der Absatz nennt gleich den Grund zu bleiben. Er ist aus Julians
-         Einstieg in „Mein Weg“ gebaut, dazu der belegte Fakt (Start Januar 2026, erster Verkauf
-         einen Monat später, die Mail steht in Kapitel 05). Überschrift zur Wahl für Julian:
-         „HI, ICH BIN JULIAN.“ oder sein Satz „DAS KANN DOCH NICHT ALLES SEIN.“ -->
+         Umbau 22.12.2026 (Julian: „Ja, bau das“): Gesicht, eine Aussage, ein Knopf. Die
+         Überschrift ist sein Satz vom 22.12.2026 („ich möchte meinen Kindern die Welt zeigen“,
+         Vault „Über Mich“). Kein Job-Frust mehr als Einstieg (Julian, 17.11.2026). Das Foto ist
+         ein Ausschnitt aus julian-portrait.jpg ohne die verzerrte Schrift auf Kappe und Pulli. -->
     <section class="hero" data-sparks="hero">
-      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__visual">
+        <img src="assets/julian-hero-nah.jpg" width="731" height="720" alt="Julian von Julians Way" class="hero__img" fetchpriority="high">
+      </div>
       <div class="hero__inner">
         <div class="hero__content">
-          <p class="hero__eyebrow reveal"><span class="eyebrow-line"></span>SCHÖN, DASS DU DA BIST</p>
-          <h1 class="hero__title">
-            <span class="line"><span class="line__inner">HI, ICH BIN</span></span>
-            <span class="line"><span class="line__inner grad">JULIAN.</span></span>
-          </h1>
-          <p class="hero__sub reveal" data-delay="150">
-            Irgendwann ist mir aufgefallen, wie unwichtig mein Job ist, wenn ich um eine
-            Gehaltserhöhung bitte, und wie wichtig er plötzlich wird, wenn ich einen Tag frei
-            haben will. Ich bin Papa von zwei Kids, 2025 hat bei uns das Geld ohne Ende gefehlt,
-            und im Januar 2026 hab ich nebenbei auf Instagram angefangen. <strong>Einen Monat
-            später kam mein erster Verkauf</strong>, und wie das geht, hab ich im SCB-System
-            gelernt.
+          <h1 class="hero__title">Ich möchte meinen Kindern die <span class="grad grad--glanz">Welt zeigen.</span></h1>
+          <p class="hero__sub">
+            Ich bin Julian, Papa von zwei Kids mit ganz normalem Job. Im Januar 2026 hab ich
+            nebenbei auf Instagram angefangen, und <strong>einen Monat später kam mein erster
+            Verkauf</strong>.
           </p>
-          <div class="hero__actions reveal" data-delay="250">
-            <!-- Springt zur Erklärung des SCB-Systems direkt unter dem Hero, kein Werbelink.
-                 Im Live-Event-Modus springt er zum Event, das dann dort steht (js/main.js). -->
-            <a href="#scb" id="heroOffer" class="btn btn--gold btn--magnetic">
-              Was ist das SCB-System? <span class="btn__arrow btn__arrow--down">↓</span>
-            </a>
-            <a href="#weg" class="btn btn--ghost btn--magnetic">
-              Erst meine Geschichte <span class="btn__arrow btn__arrow--down">↓</span>
-            </a>
-          </div>
-        </div>
-        <div class="hero__visual reveal-img" data-delay="300">
-          <!-- Bewegung ohne Maus (Julian, 05.10.2026: die meisten kommen mit dem Handy):
-               langsamer Zoom, Lichtstreifen und Funken vor dem Foto. Kippen per Maus nur am Computer. -->
-          <div class="portrait" id="portrait" data-sparks="soft" data-sparks-front>
-            <div class="portrait__frame"></div>
-            <div class="portrait__clip">
-              <div class="portrait__pan">
-                <img src="assets/julian-hero-cinematic.jpg" alt="Julian von Julians Way" class="portrait__img" fetchpriority="high">
-              </div>
-            </div>
-          </div>
+          <!-- Springt zur Erklärung direkt unter dem Hero, kein Werbelink. Im Live-Event-Modus
+               springt er zum Event, das dann dort steht (js/main.js). -->
+          <a href="#scb" id="heroOffer" class="btn btn--gold btn--big btn--magnetic">
+            Zeig mir, wie das geht <span class="btn__arrow btn__arrow--down">↓</span>
+          </a>
         </div>
       </div>
-      <a href="#scb" class="hero__scroll" aria-label="Weiterscrollen"><span></span></a>
     </section>
 
     <!-- ============ WAS IST DAS SCB-SYSTEM? (direkt unter dem Hero) ============
-         Umbau 13.11.2026: konkret statt „Schritt für Schritt“ (das schreibt jede
-         Konkurrenzseite). Was bei Julian den Unterschied gemacht hat (Live-Calls), für wen es
-         nichts ist, und was er dort gelernt hat (die vier Punkte standen vorher als Kacheln in
-         „Woher ich das weiß“, der Abschnitt ist hier aufgegangen). Darunter ein echter
-         Werbelink mit Sternchen, davor der Ablauf nach dem Klick und wer im Video spricht
-         (data-offer="scb", js/main.js). Der Werbehinweis steht ganz unten im Footer. Fakten zum Funnel: am 12.11.2026 durchgeklickt. -->
-    <section class="scb section" id="scb" data-sparks="soft">
+         Seit 22.12.2026 auf ein Drittel gekürzt: was es ist und die vier Dinge, die Julian dort
+         gelernt hat. Der Werbelink steht erst nach den Belegen (#ergebnisse). -->
+    <section class="scb section" id="scb">
       <div class="section__inner scb__inner">
         <div class="scb__text">
-          <p class="section__eyebrow reveal"><span class="eyebrow-line"></span>KURZ ERKLÄRT</p>
-          <h2 class="section__title reveal" data-delay="100">WAS IST DAS<br><span class="nowrap grad">SCB-SYSTEM?</span></h2>
-          <p class="section__lead reveal" data-delay="150">
-            Das SCB-System ist ein Online-Programm, und ich hab da gelernt, wie ich auf Instagram
-            Leute erreiche und wie daraus Umsatz wird, und zwar mit Produkten, die es schon gibt.
+          <h2 class="section__title reveal">Was ist das <span class="nowrap grad">SCB-System?</span></h2>
+          <p class="section__lead reveal">
+            Das ist ein Online-Programm, und ich hab da gelernt, wie ich auf Instagram Leute
+            erreiche und wie daraus Umsatz wird, und zwar mit Produkten, die es schon gibt. Von
+            allein läuft das nicht, ich sitz da circa eine Stunde am Tag dran.
           </p>
-          <p class="section__lead reveal" data-delay="175">
-            Bei mir sind am Anfang mehr als genug Reels gefloppt, und das hat mich echt angepisst.
-            Nur saß ich damit diesmal nicht allein da, denn in den Live-Calls hat mir das Team
-            gesagt, was ich an meinen Reels ändern soll. Das hab ich gemacht, und danach kam mein
-            erster Verkauf.
-          </p>
-          <blockquote class="scb__note reveal" data-delay="200">
-            Von allein läuft das übrigens nicht. Ich sitz da circa eine Stunde am Tag dran, und
-            wenn du dir die nicht freischaufeln kannst, dann ist das nichts für dich.
-          </blockquote>
         </div>
-        <div class="scb__panel reveal" data-delay="150">
-          <p class="scb__panel-title">Das hab ich dort gelernt</p>
+        <div class="scb__learned">
+          <h3 class="scb__learned-title reveal">Das hab ich dort gelernt</h3>
           <ul class="scb__list">
-            <li style="--k:0"><span class="scb__check" aria-hidden="true"></span><span><strong>Für wen ich poste</strong> Da bin ich nicht selbst drauf gekommen. Im Programm haben sie mir geholfen, bis klar war, für wen ich Content mache, und zwar so, dass es mir Spaß macht und zu mir passt.</span></li>
-            <li style="--k:1"><span class="scb__check" aria-hidden="true"></span><span><strong>Wie ein Reel aufgebaut ist</strong> Ich weiß jetzt, wie ein Reel vom ersten Satz bis zur Caption aufgebaut sein muss, damit die Leute dranbleiben und kommentieren, und weiter unten nehm ich dir eins auseinander.</span></li>
-            <li style="--k:2"><span class="scb__check" aria-hidden="true"></span><span><strong>Wie aus Reichweite Umsatz wird</strong> Mir hat erst jemand zeigen müssen, wie aus Leuten, die nur zuschauen, Leute werden, die mir vertrauen und irgendwann über meinen Link was kaufen.</span></li>
-            <li style="--k:3"><span class="scb__check" aria-hidden="true"></span><span><strong>Die KI dazu</strong> Da bin ich inzwischen selbst der, der hilft, denn im Programm halte ich die Calls zu KI.</span></li>
+            <li class="reveal"><strong>Für wen ich poste</strong> Da bin ich nicht selbst draufgekommen, dabei haben sie mir geholfen.</li>
+            <li class="reveal"><strong>Wie ein Reel aufgebaut ist</strong> Vom ersten Satz bis zur Caption, damit die Leute dranbleiben.</li>
+            <li class="reveal"><strong>Wie aus Reichweite Umsatz wird</strong> Das hat mir erst jemand zeigen müssen.</li>
+            <li class="reveal"><strong>Die KI dazu</strong> Da halte ich inzwischen selbst die Calls im Programm.</li>
           </ul>
         </div>
-        <div class="offer scb__cta reveal" data-delay="250" data-offer="scb">
-          <p class="offer__who">Wie das System genau aufgebaut ist, erklären dir Jacky und Julez im Video, die beiden haben es gebaut.</p>
-          <p class="offer__steps">Nach dem Klick kommen erst mal sechs Fragen zum Anklicken, und da bist du in nicht mal zwei Minuten durch. Danach trägst du deinen Vornamen und deine E-Mail ein und kriegst das Video, das geht ungefähr 30 bis 40 Minuten. Und wenn es für dich passt, kannst du dich danach für ein persönliches Gespräch entscheiden.</p>
-          <a href="https://julians-way.de/videotraining/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=julians-way&amp;utm_content=scb" class="btn btn--gold btn--magnetic offer__main" target="_blank" rel="noopener sponsored">
+      </div>
+    </section>
+
+    <!-- ============ ERGEBNISSE (Belege) ============
+         Seit 22.12.2026 direkt nach der Erklärung und groß. Nur Julians eigene Belege, unter
+         jeder Mail „mein Ergebnis, kein Versprechen“ und der Aufwand. Antippen vergrößert
+         (js/main.js „Belege vergrößern“). Kommt bezahlte Werbung auf die Seite, müssen die
+         Mails vorher raus. Darunter der erste Werbelink (data-offer="scb"). Was im Video
+         vorkommt: am Video geprüft (Vault „Videotraining Inhalt“, 21.12.2026), nichts
+         dazuerfinden, keine Verdienstaussagen daraus übernehmen. -->
+    <section class="proof section" id="ergebnisse">
+      <div class="section__inner">
+        <h2 class="proof__title reveal">Einen Monat später kam mein <span class="grad">erster Verkauf.</span></h2>
+        <div class="proof__grid">
+          <figure class="beleg beleg--gross reveal">
+            <button type="button" class="beleg__open" data-zoom aria-label="Mail zu meinem ersten Verkauf vergrößern">
+              <img src="assets/beleg-erster-verkauf.jpg" width="1080" height="1151" loading="lazy" decoding="async" alt="E-Mail von secret-creators aus dem Februar 2026: Hallo Julian, vielen Dank für den generierten Verkauf. Deine Provision in Höhe von 1.722,38 € wurde deinem Affiliate-Account gutgeschrieben.">
+              <span class="beleg__hint" aria-hidden="true">Vergrößern</span>
+            </button>
+            <figcaption><strong>Februar 2026, mein erster Verkauf.</strong> Das ist mein Ergebnis und kein Versprechen für deins, und ich sitz dafür circa eine Stunde am Tag dran.</figcaption>
+          </figure>
+          <figure class="beleg reveal">
+            <button type="button" class="beleg__open" data-zoom aria-label="Mail zu meiner Auszahlung vergrößern">
+              <img src="assets/beleg-auszahlung.jpg" width="1080" height="1201" loading="lazy" decoding="async" alt="E-Mail von ablefy vom 16. März 2026: Hallo Julian, wir haben deine Auszahlung in Höhe von 2.049,63 € per Banküberweisung eingeleitet.">
+              <span class="beleg__hint" aria-hidden="true">Vergrößern</span>
+            </button>
+            <figcaption><strong>März 2026, die Auszahlung.</strong> Da war der erste Verkauf drin und was danach noch dazukam. Auch das ist mein Ergebnis und kein Versprechen, mit circa einer Stunde am Tag.</figcaption>
+          </figure>
+        </div>
+        <div class="proof__reach">
+          <img class="reveal" src="assets/ergebnis-3.jpg" width="900" height="1124" loading="lazy" decoding="async" alt="Instagram Insights vom 18. Januar bis 16. Februar: 6,0 Millionen Aufrufe, 782 neue Follower">
+          <div class="proof__reach-text reveal">
+            <h3>6 Millionen Aufrufe, 782 neue Follower.</h3>
+            <p>Das war genau mein erster Monat, neben Vollzeitjob und zwei Kids. Reichweite allein
+              bringt mir also gar nichts, und genau das hab ich im Programm gelernt.</p>
+            <p class="proof__note">Das sind meine Zahlen, und die sind nicht typisch. Wie es bei dir
+              läuft, hängt davon ab, was du draus machst und wie lange du dranbleibst.</p>
+          </div>
+        </div>
+        <div class="offer offer--breit reveal" data-offer="scb">
+          <div class="offer__video">
+            <div class="offer__seen">
+              <h3>Das siehst du im Video</h3>
+              <ul>
+                <li>was du da genau empfiehlst und wie das mit der Provision läuft</li>
+                <li>wie das auch geht, wenn du dein Gesicht nicht zeigen willst</li>
+                <li>was dir das Team abnimmt, zum Beispiel Technik und Verkaufsgespräche</li>
+                <li>wie die Community und die Live-Calls laufen</li>
+              </ul>
+              <p>Das erklärt dir Jacky, sie hat das System zusammen mit Julez gebaut.</p>
+            </div>
+            <div>
+              <h3>So kommst du hin</h3>
+              <ol class="offer__steps">
+              <li><strong>7 Fragen anklicken</strong> Das dauert ungefähr eine Minute.</li>
+              <li><strong>Vorname und E-Mail eintragen</strong> Dann wird das Video frei.</li>
+              <li><strong>Video anschauen</strong> Das geht ungefähr 14 Minuten.</li>
+            </ol>
+            </div>
+          </div>
+          <p class="offer__facts" hidden></p>
+          <a href="https://go.thesecretcreators.com/startehier-a/?utm_source=recsJErrJAYNx46PE&amp;utm_medium=affiliate&amp;utm_campaign=startehier-a&amp;utm_content=scb&amp;utm_term=organic&amp;aff=recsJErrJAYNx46PE" class="btn btn--gold btn--magnetic offer__main" target="_blank" rel="noopener sponsored">
             Zu den Fragen und zum Video* <span class="btn__arrow">→</span>
           </a>
-          <a href="https://julians-way.de/videotraining/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=julians-way&amp;utm_content=scb-event" class="offer__alt" target="_blank" rel="noopener sponsored" hidden>
+          <a href="https://go.thesecretcreators.com/startehier-a/?utm_source=recsJErrJAYNx46PE&amp;utm_medium=affiliate&amp;utm_campaign=startehier-a&amp;utm_content=scb-event&amp;utm_term=organic&amp;aff=recsJErrJAYNx46PE" class="offer__alt" target="_blank" rel="noopener sponsored" hidden>
             Oder schau dir zuerst das Video an* →
           </a>
         </div>
@@ -209,157 +232,149 @@
     </div>
 
     <!-- ============ MEIN WEG ============
-         Seit 13.11.2026 direkt nach der Erklärung des SCB-Systems, mit Julians eigenen Belegen
-         (Zeitleiste von Julian, 13.11.2026: Start Januar 2026, erster Verkauf Februar 2026,
-         Auszahlung 16. März 2026). Je Stelle genau ein Bild, darunter „mein Ergebnis, kein
-         Versprechen“ und der Aufwand. Antippen vergrößert (js/main.js „Belege vergrößern“). -->
-    <section class="story section" id="weg">
-      <div class="section__inner">
-        <div class="story__intro">
-          <p class="section__eyebrow reveal"><span class="eyebrow-line"></span>MEIN WEG</p>
-          <h2 class="section__title reveal" data-delay="100">WIE ICH HIER<br><span class="grad">GELANDET BIN.</span></h2>
-          <p class="section__lead reveal" data-delay="200">
-            Meine Tochter hat mich gefragt, ob ich wirklich auf den Termin muss, und dieser eine
-            Satz hat bei mir mehr verändert als alles davor.
-          </p>
-        </div>
-        <div class="timeline">
-          <div class="timeline__line" id="timelineLine"></div>
-          <article class="tl-item reveal">
-            <div class="tl-item__dot"></div>
-            <span class="tl-item__tag">Kapitel 01</span>
-            <h3>Ein ganz normaler Job</h3>
-            <p>Meine Zeit hat mir jemand anders eingeteilt, mein Gehalt hat jemand anders festgelegt, und für einen freien Tag hab ich einen Urlaubsantrag gestellt. Das hat mich lange nicht gestört. Bis dieser eine Gedanke kam und einfach nicht mehr wegging: <strong>„Das kann doch nicht alles sein.“</strong></p>
-          </article>
-          <article class="tl-item reveal">
-            <div class="tl-item__dot"></div>
-            <span class="tl-item__tag">Kapitel 02 · 2021</span>
-            <h3>Der erste Versuch</h3>
-            <p>2021 hab ich nebenberuflich mit Produktvertrieb angefangen, also Network Marketing. Ständig auf Terminen, ständig am Promostand, und nie sicher, ob am Ende überhaupt Geld dabei rumkommt. Einmal bin ich eineinhalb Stunden zu einem Termin gefahren, stand vor einer verschlossenen Tür und bin für nichts wieder heim. <strong>Das hat mich damals übelst genervt.</strong></p>
-          </article>
-          <article class="tl-item reveal">
-            <div class="tl-item__dot"></div>
-            <span class="tl-item__tag">Kapitel 03</span>
-            <h3>Die Frage meiner Tochter</h3>
-            <p>Genau in dieser Zeit hat meine Tochter mich gefragt: <strong>„Papa, musst du wirklich auf diesen Termin?“</strong> Da war mir klar, dass es so nicht weitergeht. Wenn ich schon nebenbei was aufbaue, dann etwas, das mir keine Zeit mit meinen Kindern frisst.</p>
-          </article>
-          <article class="tl-item reveal">
-            <div class="tl-item__dot"></div>
-            <span class="tl-item__tag">Kapitel 04 · 2025</span>
-            <h3>Das letzte Mal</h3>
-            <p>Dann bin ich zufällig über Instagram auf das <strong>SCB-System</strong> gestoßen. Trotzdem hab ich über ein Jahr gebraucht, bis ich angefangen hab, weil ich nach dem Network Marketing keinem Screenshot mehr geglaubt hab. 2025 hat das Geld dann an allen Ecken gefehlt, und ich hab mich oft gefragt, wie ich meine Familie über die Runden bringen soll. Als ich meiner Frau gesagt hab, dass ich mit SCB anfangen will, hat sie nur gesagt: <strong>„Okay. Das ist jetzt wirklich das letzte Mal, und das ziehst du durch.“</strong> Genau das hab ich gemacht, und im Januar 2026 hab ich angefangen.</p>
-          </article>
-          <article class="tl-item reveal">
-            <div class="tl-item__dot"></div>
-            <span class="tl-item__tag">Kapitel 05 · Februar 2026</span>
-            <h3>Der erste Verkauf</h3>
-            <p>Meinen ersten Verkauf hatte ich nach einem Monat. Wie erleichtert ich war, kann ich bis heute nicht richtig beschreiben. Mit dem Geld konnte ich endlich ein paar der Baustellen schließen, die unsere Geldsorgen aufgerissen hatten. Der Druck auf der Brust war weg, und sogar mein Augenzucken ist verschwunden.</p>
-            <figure class="beleg">
-              <button type="button" class="beleg__open" data-zoom aria-label="Mail zu meinem ersten Verkauf vergrößern">
-                <span class="beleg__frame" aria-hidden="true"></span>
-                <img src="assets/beleg-erster-verkauf.jpg" width="1080" height="1151" loading="lazy" decoding="async" alt="E-Mail von secret-creators aus dem Februar 2026: Hallo Julian, vielen Dank für den generierten Verkauf. Deine Provision in Höhe von 1.722,38 € wurde deinem Affiliate-Account gutgeschrieben.">
-                <span class="beleg__hint" aria-hidden="true">Vergrößern</span>
-              </button>
-              <figcaption>Das ist sie, die Mail zu meinem ersten Verkauf im Februar 2026. Das ist mein Ergebnis und kein Versprechen für deins, und davor sind mir genug Reels gefloppt.</figcaption>
-            </figure>
-          </article>
-          <article class="tl-item reveal">
-            <div class="tl-item__dot"></div>
-            <span class="tl-item__tag">Heute</span>
-            <h3>Urlaub ohne Rechnen</h3>
-            <p>Bei dem einen Verkauf ist es nicht geblieben. Ich mach das neben meinem Job weiter, von überall aus, und manchmal sitzen mein Sohn (5) und meine Tochter (8) dabei direkt neben mir. 2026 hab ich unseren Familienurlaub gebucht, ohne vorher zweimal zu rechnen, und wenn ich mir neue Schuhe kaufen will, schau ich vorher nicht mehr aufs Konto.</p>
-            <figure class="beleg">
-              <button type="button" class="beleg__open" data-zoom aria-label="Mail zu meiner Auszahlung vergrößern">
-                <span class="beleg__frame" aria-hidden="true"></span>
-                <img src="assets/beleg-auszahlung.jpg" width="1080" height="1201" loading="lazy" decoding="async" alt="E-Mail von ablefy vom 16. März 2026: Hallo Julian, wir haben deine Auszahlung in Höhe von 2.049,63 € per Banküberweisung eingeleitet.">
-                <span class="beleg__hint" aria-hidden="true">Vergrößern</span>
-              </button>
-              <figcaption>Und das ist die Auszahlung im März 2026, da war der erste Verkauf drin und was danach noch dazukam. Auch das ist mein Ergebnis und kein Versprechen, und ich sitz dafür circa eine Stunde am Tag dran.</figcaption>
-            </figure>
-          </article>
-        </div>
-        <figure class="story__photo">
-          <!-- Splitter-Animation: js/main.js („Splitter-Animation“) zerlegt dieses Foto in
-               Glassplitter, die beim Scrollen über die ganze Seite in den Rahmen fliegen.
-               Ohne Skript steht hier einfach das Foto. -->
-          <div class="assemble" id="assemble">
-            <img src="assets/julian-rooftop-sonnenuntergang.webp" width="1280" height="720" alt="Julian über den Dächern der Stadt bei Sonnenuntergang" loading="lazy" decoding="async">
+         Seit 22.12.2026 fünf Szenen, eine je Bildschirm, statt sechs Kapiteln an einer Linie:
+         groß ein Satz, darunter wenige Zeilen. Die Szenen legen sich beim Scrollen
+         übereinander (position: sticky, nur CSS). Kapitel 01 (Job, Urlaubsantrag) ist raus,
+         Julian am 17.11.2026: kein Job-Frust als Aufhänger. „Nie sicher, ob Geld rumkommt“ ist
+         raus (Korrektur 15.10.2026: Network Marketing hat Geld gebracht). -->
+    <section class="story" id="weg" aria-labelledby="wegTitle">
+      <h2 class="story__title" id="wegTitle">Wie ich hier gelandet bin</h2>
+      <div class="scenes">
+        <article class="scene">
+          <div class="scene__inner">
+            <h3 class="scene__line">Eineinhalb Stunden gefahren, und dann war die <em>Tür zu.</em></h3>
+            <p>2021 hab ich nebenbei mit Network Marketing angefangen, und da war ich ständig auf
+              Terminen. Einmal stand ich vor einer verschlossenen Tür und bin für nichts wieder
+              heim. Das hat mich damals übelst genervt.</p>
           </div>
-          <figcaption>Einer der seltenen Momente, in denen ich mal stillstehe.</figcaption>
-        </figure>
+        </article>
+        <article class="scene">
+          <div class="scene__inner">
+            <h3 class="scene__line">„Papa, musst du <em>wirklich</em> auf diesen Termin?“</h3>
+            <p>Das hat mich meine Tochter genau in dieser Zeit gefragt, und da war mir klar, dass es
+              so nicht weitergeht. Wenn ich schon nebenbei was aufbaue, dann etwas, das mir keine
+              Zeit mit meinen Kindern frisst.</p>
+          </div>
+        </article>
+        <article class="scene">
+          <div class="scene__inner">
+            <h3 class="scene__line">„Das ist jetzt wirklich das <em>letzte Mal.</em>“</h3>
+            <p>2025 hat das Geld an allen Ecken gefehlt. Als ich meiner Frau gesagt hab, dass ich mit
+              SCB anfangen will, kam dieser Satz, und danach: „Und das ziehst du durch.“ Genau das
+              hab ich gemacht.</p>
+          </div>
+        </article>
+        <article class="scene">
+          <div class="scene__inner">
+            <h3 class="scene__line">Der Druck auf der Brust war <em>weg.</em></h3>
+            <p>Wie erleichtert ich nach dem ersten Verkauf war, kann ich bis heute nicht richtig
+              beschreiben. Ich konnte endlich ein paar der Baustellen schließen, die unsere
+              Geldsorgen aufgerissen hatten, und sogar mein Augenzucken ist verschwunden.</p>
+          </div>
+        </article>
+        <article class="scene">
+          <div class="scene__inner">
+            <h3 class="scene__line">Urlaub gebucht, ohne <em>zweimal zu rechnen.</em></h3>
+            <p>Bei dem einen Verkauf ist es nicht geblieben. Ich mach das neben meinem Job weiter,
+              von überall aus, und manchmal sitzen mein Sohn (5) und meine Tochter (8) direkt neben
+              mir. Geld ist für mich nur das Mittel, denn ich will meinen Kindern Erinnerungen
+              schenken, die sie nie vergessen.</p>
+          </div>
+        </article>
       </div>
+      <figure class="story__photo section__inner">
+        <!-- Splitter-Animation: js/main.js („Splitter-Animation“) zerlegt dieses Foto in
+             Glassplitter, die beim Scrollen über die ganze Seite in den Rahmen fliegen.
+             Ohne Skript steht hier einfach das Foto. -->
+        <div class="assemble" id="assemble">
+          <img src="assets/julian-rooftop-sonnenuntergang.webp" width="1280" height="720" alt="Julian über den Dächern der Stadt bei Sonnenuntergang" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Einer der seltenen Momente, in denen ich mal stillstehe.</figcaption>
+      </figure>
     </section>
 
-    <!-- ============ ERGEBNISSE ============ -->
-    <section class="proof section" id="ergebnisse">
-      <div class="section__inner">
-        <p class="section__eyebrow reveal"><span class="eyebrow-line"></span>AUS MEINEM ACCOUNT</p>
-        <h2 class="section__title reveal" data-delay="100">MEINE <span class="grad">ZAHLEN.</span></h2>
-        <p class="section__lead reveal" data-delay="200">
-          Das sind zwei Screenshots aus meinem Instagram-Account, und die sind neben Vollzeitjob
-          und zwei Kids entstanden. Der erste ist genau mein erster Monat, und am Ende von dem Monat kam der
-          erste Verkauf. Und schau mal genau hin, denn aus 6 Millionen Aufrufen sind nur 782 neue
-          Follower geworden. Reichweite allein bringt mir also gar nichts, und genau das hab ich
-          im Programm gelernt.
-        </p>
-        <div class="carousel reveal" id="proofCarousel">
-          <div class="carousel__stage">
-            <div class="proof__grid carousel__ring" id="carouselRing">
-              <figure class="proof__card">
-                <img src="assets/ergebnis-3.jpg" alt="Instagram Insights vom 18. Januar bis 16. Februar: 6 Millionen Aufrufe">
-                <figcaption>6 Mio. Aufrufe vom 18. Jan. bis 16. Feb.</figcaption>
-              </figure>
-              <figure class="proof__card">
-                <img src="assets/ergebnis-4.jpg" alt="Reel-Insights: 423.904 Aufrufe mit einem einzigen Reel">
-                <figcaption>423.904 Aufrufe, 1 Reel</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="carousel__dots" id="carouselDots"></div>
-        </div>
-        <div class="proof__disclaimer reveal">
-          <strong>Das sind meine Zahlen, kein Versprechen für deine.</strong> Wie es bei dir läuft,
-          hängt davon ab, was du draus machst und wie lange du dranbleibst, und Zahlen wie diese
-          sind nicht typisch.
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ DAS JAHR, DAS ICH GEWARTET HAB (neu 13.11.2026) ============
-         Stärkster Hebel im Text: Julians eigener Kontrast (über ein Jahr gezögert, dann einen
-         Monat nach dem Start der erste Verkauf) statt künstlichem Druck. Die Überschrift ist
-         sein Satz aus Kapitel 04 und fließt beim Scrollen herein (data-flow, js/main.js).
-         Steht statt des leisen Links nach den Zahlen und hat einen echten Werbelink
-         (data-offer="geschichte"). -->
-    <section class="waited section" id="gewartet" data-sparks="soft">
+    <!-- ============ DAS JAHR, DAS ICH GEWARTET HAB ============
+         Julians eigener Kontrast (über ein Jahr gezögert, einen Monat nach dem Start der erste
+         Verkauf) statt künstlichem Druck. Die Überschrift fließt beim Scrollen herein
+         (data-flow, js/main.js). Werbelink data-offer="geschichte". -->
+    <section class="waited section" id="gewartet">
       <div class="section__inner">
         <h2 class="flowhead">
-          <span class="flowhead__big grad" data-flow="left">ÜBER EIN JAHR</span>
-          <span class="flowhead__sub" data-flow="right">HAB ICH GEBRAUCHT, BIS ICH <span class="grad">ANGEFANGEN</span> HAB.</span>
+          <span class="flowhead__big" data-flow="left">Über ein Jahr</span>
+          <span class="flowhead__sub" data-flow="right">hab ich gebraucht, bis ich <span class="grad">angefangen</span> hab.</span>
         </h2>
         <p class="section__lead reveal">
-          In dem Jahr ist bei uns genau nichts besser geworden. Und als ich im Januar 2026 dann
-          endlich angefangen hab, war einen Monat später der erste Verkauf da, und damit mein
-          ich wirklich einen Monat, nachdem ich vorher so lange rumgeeiert hab. Das Jahr hätt ich
-          mir echt sparen können.
+          Nach dem Network Marketing hab ich nämlich keinem Screenshot mehr geglaubt. Und als ich im
+          Januar 2026 dann endlich angefangen hab, war einen Monat später der erste Verkauf da. Das
+          Jahr hätt ich mir echt sparen können.
         </p>
-        <p class="section__lead reveal" data-delay="100">
-          Und kennst du das, wenn du was ewig vor dir herschiebst und die ganze Zeit weißt, dass
-          du's eigentlich längst machen wolltest? Ob es bei dir genauso läuft wie bei mir, kann
-          ich dir nicht versprechen, aber du brauchst kein Jahr, um das rauszufinden, denn das
-          Video geht 30 bis 40 Minuten, und danach weißt du, ob das was für dich ist.
+        <p class="section__lead reveal">
+          Kennst du das, wenn du was ewig vor dir herschiebst und die ganze Zeit weißt, dass du's
+          eigentlich längst machen wolltest? Ob es bei dir genauso läuft wie bei mir, kann ich dir
+          nicht versprechen, aber du brauchst kein Jahr, um rauszufinden, ob das was für dich ist.
         </p>
-        <!-- data-event="zweite": Im Live-Event-Modus bleibt hier das Video der Hauptknopf, weil
-             der Absatz darüber das Video verspricht; das Event steht leiser darunter (Julian,
-             19.11.2026). In #scb und im Abschluss ist das Event vorne. -->
+        <!-- data-event="zweite": Im Live-Event-Modus bleibt hier das Video der Hauptknopf, das
+             Event steht leiser darunter (Julian, 19.11.2026). -->
         <div class="offer reveal" data-offer="geschichte" data-event="zweite">
-          <p class="offer__steps">Vorher kommen sechs Fragen zum Anklicken, für die brauchst du nicht mal zwei Minuten, und danach trägst du noch deinen Vornamen und deine E-Mail ein. Wenn es nach dem Video für dich passt, kannst du dich für ein persönliches Gespräch entscheiden.</p>
-          <a href="https://julians-way.de/videotraining/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=julians-way&amp;utm_content=geschichte" class="btn btn--gold btn--magnetic offer__main" target="_blank" rel="noopener sponsored">
+          <div class="offer__video">
+            <ol class="offer__steps">
+              <li><strong>7 Fragen anklicken</strong> Das dauert ungefähr eine Minute.</li>
+              <li><strong>Vorname und E-Mail eintragen</strong> Dann wird das Video frei.</li>
+              <li><strong>Video anschauen</strong> Das geht ungefähr 14 Minuten.</li>
+            </ol>
+          </div>
+          <p class="offer__facts" hidden></p>
+          <a href="https://go.thesecretcreators.com/startehier-a/?utm_source=recsJErrJAYNx46PE&amp;utm_medium=affiliate&amp;utm_campaign=startehier-a&amp;utm_content=geschichte&amp;utm_term=organic&amp;aff=recsJErrJAYNx46PE" class="btn btn--gold btn--magnetic offer__main" target="_blank" rel="noopener sponsored">
             Zu den Fragen und zum Video* <span class="btn__arrow">→</span>
           </a>
-          <a href="https://julians-way.de/videotraining/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=julians-way&amp;utm_content=geschichte-event" class="offer__alt" target="_blank" rel="noopener sponsored" hidden>
+          <a href="https://go.thesecretcreators.com/startehier-a/?utm_source=recsJErrJAYNx46PE&amp;utm_medium=affiliate&amp;utm_campaign=startehier-a&amp;utm_content=geschichte-event&amp;utm_term=organic&amp;aff=recsJErrJAYNx46PE" class="offer__alt" target="_blank" rel="noopener sponsored" hidden>
             Oder schau dir zuerst das Video an* →
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRAGEN ============
+         Nur Hürden, die der Besucher bei sich selbst sieht, keine Abwehr von Vorwürfen
+         gegen Julian oder das Modell. Fakten: Kosten und Anruf von Julian bestätigt
+         (25.09.2026), Anruf und Vorkenntnisse laut Funnel-Seite (FUNNEL_URL). Die ersten zwei
+         Antworten stehen offen da, am Handy klappt kaum jemand auf (13.11.2026). -->
+    <section class="faq section" id="fragen">
+      <div class="section__inner faq__inner">
+        <h2 class="section__title reveal" data-delay="100">WAS DU DICH<br><span class="grad">WAHRSCHEINLICH FRAGST.</span></h2>
+        <div class="faq__list">
+          <!-- Nur im Live-Event-Modus sichtbar (js/main.js), danach von selbst weg. Antwort ist
+               ein Entwurf aus Julians Sätzen („Oder schau dir zuerst das Video an“, die Länge
+               vom 21.12.2026: 14 Minuten), er stimmt den Wortlaut ab. Keine Aufzeichnung erwähnen. -->
+          <details class="faq__item reveal" id="faqEvent" open hidden>
+            <!-- Der Wochentag kommt aus eventDate (js/main.js), ohne Skript steht hier der Platzhalter -->
+            <summary id="faqEventFrage">Was, wenn ich an dem Tag keine Zeit hab?</summary>
+            <p>Dann schau dir zuerst das Video an, das gibt's jederzeit, und es geht ungefähr 14 Minuten.</p>
+          </details>
+          <details class="faq__item reveal" open>
+            <summary>Ich hab sowas schon mal probiert.</summary>
+            <p>Ich auch, und dafür war ich ständig unterwegs. Heute muss ich dafür nicht mehr aus dem Haus, ich mach das meiste vom Handy aus.</p>
+          </details>
+          <details class="faq__item reveal" open>
+            <summary>Kostet das was?</summary>
+            <p>Die Fragen und das Video kosten dich nichts, für das Video trägst du nur deinen Vornamen und deine E-Mail ein. Wenn du danach weitermachen willst, klärst du alles Weitere in einem persönlichen Gespräch mit dem Team, auch was das Programm kostet.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Werde ich angerufen?</summary>
+            <p>Wenn deine Antworten zeigen, dass es passt, und du das auch willst, ruft dich jemand vom Team an, und ihr redet in Ruhe darüber.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Muss ich mein Gesicht zeigen?</summary>
+            <p>Nein. Ich zeig meins, aber das System funktioniert auch ohne, zum Beispiel mit einer Themenseite, auf der es um ein Thema geht statt um dich.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Wie viel Zeit brauche ich?</summary>
+            <p>Im Programm rechnen sie mit ein bis zwei Stunden am Tag, bei mir ist es circa eine Stunde.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Brauche ich Vorwissen?</summary>
+            <p>Nein. Im Programm fängst du bei den Grundlagen zu Instagram an, und wenn du irgendwo hängst, fragst du im Live-Call nach, so hab ich's auch gemacht.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -374,7 +389,6 @@
     <section class="explode" id="aufbau" aria-labelledby="explodeTitle">
       <div class="explode__sticky" data-sparks="soft">
         <div class="explode__head">
-          <p class="section__eyebrow"><span class="eyebrow-line"></span>VON INNEN ANGESCHAUT</p>
           <h2 class="section__title" id="explodeTitle">SO IST EIN REEL<br><span class="grad">AUFGEBAUT.</span></h2>
           <p class="explode__hint" aria-hidden="true">Scroll langsam weiter</p>
         </div>
@@ -438,18 +452,19 @@
     <section class="guides section" id="anleitungen-start" data-sparks="soft">
       <div class="section__inner guides__inner">
         <div class="guides__text">
-          <p class="section__eyebrow reveal"><span class="eyebrow-line"></span>ZUM MITNEHMEN</p>
           <h2 class="section__title reveal">DIE ANLEITUNG<br><span class="grad">DAZU.</span></h2>
           <p class="section__lead reveal">
             Damit du das beim nächsten Reel nicht im Kopf behalten musst, hab ich dir ein
-            Reel-Drehbuch geschrieben. Es zeigt dir den Aufbau Sekunde für Sekunde an einem
-            Beispiel, und am Ende baut dir ein Prompt dein eigenes Reel.
+            Reel-Drehbuch geschrieben. Du kannst es kostenlos als PDF öffnen, und die anderen
+            Anleitungen auch.
           </p>
+          <a class="btn btn--ghost btn--magnetic reveal" href="anleitungen.html">Zu den Anleitungen <span class="btn__arrow">→</span></a>
+          <!-- Die Scroll-Szene zu den KI-Tools (330vh) ist seit 22.12.2026 raus, die Tools
+               stehen ausführlich auf tools.html. Kein Werbelink. -->
           <p class="guides__more reveal">
-            Daneben liegen noch mehr Anleitungen, zum Beispiel fünf Story-Vorlagen oder 25
-            Bild-Prompts zum Kopieren. Du kannst sie alle kostenlos als PDF öffnen.
+            Meine Reels bau ich mit i10x, Higgsfield und ChatPlace, und wofür ich was nehme, steht
+            bei <a href="tools.html">meinen Tools</a>.
           </p>
-          <a class="btn btn--gold btn--magnetic reveal" href="anleitungen.html">Zu den Anleitungen <span class="btn__arrow">→</span></a>
         </div>
         <a class="guides__fan" href="anleitungen.html" tabindex="-1" aria-hidden="true">
           <span class="doc" style="--i:0"><span class="doc__in">
@@ -468,100 +483,9 @@
       </div>
     </section>
 
-    <!-- ============ MEINE KI-TOOLS (Scroll-Szene) ============
-         Julian, 05.10.2026: „genauso in der Art, nur für die KI-Tools“. Drei Tool-Chips
-         kreisen um ein Handy und docken beim Scrollen nacheinander an: i10x schreibt den
-         Text, Higgsfield bearbeitet das Video, ChatPlace schickt auf ein Keyword die
-         Anleitung per Nachricht. Texte nur aus Julians belegten Einsätzen (wie tools.html).
-         Kein Werbelink: Der Knopf führt auf tools.html, dort sind die Links gekennzeichnet.
-         Steuerung in js/main.js („KI-Tools-Szene“). Ohne Skript ist alles angedockt. -->
-    <section class="toolscene" id="ki-tools" aria-labelledby="toolsTitle">
-      <div class="toolscene__sticky" data-sparks="soft">
-        <div class="toolscene__head">
-          <p class="section__eyebrow"><span class="eyebrow-line"></span>MEINE KI-TOOLS</p>
-          <h2 class="section__title" id="toolsTitle">DAMIT BAU ICH<br><span class="grad">MEINE REELS.</span></h2>
-        </div>
-        <div class="toolscene__foot">
-          <ol class="ts__legend">
-            <li><span class="ts__tag">i10x</span><span><strong>Der Text</strong> Damit lass ich mir Reel-Ideen und Captions schreiben, mal von ChatGPT und mal von Claude.</span></li>
-            <li><span class="ts__tag">Higgsfield</span><span><strong>Das Video</strong> Damit bearbeite ich Videos mit KI, zum Beispiel einen neuen Hintergrund, während Gesicht und Stimme meine bleiben.</span></li>
-            <li><span class="ts__tag">ChatPlace</span><span><strong>Die Antwort</strong> Wer unter meinem Reel ein Keyword kommentiert, bekommt die passende Anleitung automatisch per Nachricht.</span></li>
-          </ol>
-          <a class="btn btn--gold btn--magnetic ts__cta" href="tools.html">Zu meinen Tools <span class="btn__arrow">→</span></a>
-        </div>
-        <div class="toolscene__stage" aria-hidden="true">
-          <div class="ts">
-            <div class="ts__glow"></div>
-            <div class="ts__phone">
-              <div class="ts__screen">
-                <img class="ts__img" src="assets/julian-hero-cinematic.jpg" alt="" decoding="async">
-                <span class="ts__lava"></span>
-                <span class="ts__scan"></span>
-                <span class="ts__hook"><b></b><b></b></span>
-                <span class="ts__caption"><b></b><b></b></span>
-                <span class="ts__comment"><i></i>DREHBUCH</span>
-              </div>
-              <span class="ts__island"></span>
-            </div>
-            <span class="ts__dm"><span class="ts__pdf">PDF</span><span>Das Reel-Drehbuch</span></span>
-            <span class="ts__chip" data-i="0"><i class="ts__ico ts__ico--text"></i>i10x</span>
-            <span class="ts__chip" data-i="1"><i class="ts__ico ts__ico--video"></i>Higgsfield</span>
-            <span class="ts__chip" data-i="2"><i class="ts__ico ts__ico--chat"></i>ChatPlace</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FRAGEN ============
-         Nur Hürden, die der Besucher bei sich selbst sieht, keine Abwehr von Vorwürfen
-         gegen Julian oder das Modell. Fakten: Kosten und Anruf von Julian bestätigt
-         (25.09.2026), Anruf und Vorkenntnisse laut Funnel-Seite (FUNNEL_URL). Die ersten zwei
-         Antworten stehen offen da, am Handy klappt kaum jemand auf (13.11.2026). -->
-    <section class="faq section" id="fragen">
-      <div class="section__inner faq__inner">
-        <p class="section__eyebrow reveal"><span class="eyebrow-line"></span>BEVOR DU KLICKST</p>
-        <h2 class="section__title reveal" data-delay="100">WAS DU DICH<br><span class="grad">WAHRSCHEINLICH FRAGST.</span></h2>
-        <div class="faq__list">
-          <!-- Nur im Live-Event-Modus sichtbar (js/main.js), danach von selbst weg. Antwort ist
-               ein Entwurf aus Julians Sätzen („Oder schau dir zuerst das Video an“, „das Video
-               geht 30 bis 40 Minuten“), er stimmt den Wortlaut ab. Keine Aufzeichnung erwähnen. -->
-          <details class="faq__item reveal" id="faqEvent" open hidden>
-            <!-- Der Wochentag kommt aus eventDate (js/main.js), ohne Skript steht hier der Platzhalter -->
-            <summary id="faqEventFrage">Was, wenn ich an dem Tag keine Zeit hab?</summary>
-            <p>Dann schau dir zuerst das Video an, das gibt's jederzeit, und es geht ungefähr 30 bis 40 Minuten.</p>
-          </details>
-          <details class="faq__item reveal" open>
-            <summary>Ich hab sowas schon mal probiert.</summary>
-            <p>Ich auch. 2021 war das bei mir Network Marketing, und dafür war ich ständig unterwegs, auf Terminen und am Promostand. Heute muss ich dafür nicht mehr aus dem Haus, ich mach das meiste vom Handy aus, und manchmal sitzen meine Kids dabei direkt neben mir.</p>
-          </details>
-          <details class="faq__item reveal" open>
-            <summary>Kostet das was?</summary>
-            <p>Die Fragen und das Video kosten dich nichts, für das Video trägst du nur deinen Vornamen und deine E-Mail ein. Wenn du danach weitermachen willst, klärst du alles Weitere in einem persönlichen Gespräch mit dem Team, auch was das Programm kostet.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Werde ich angerufen?</summary>
-            <p>Wenn deine Antworten zeigen, dass es passt, und du das auch willst, ruft dich jemand vom Team an, und ihr redet in Ruhe darüber.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Muss ich mein Gesicht zeigen?</summary>
-            <p>Nein. Ich zeig meins, aber das System funktioniert auch ohne, zum Beispiel mit einer Themenseite, auf der es um ein Thema geht statt um dich.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Wie viel Zeit brauche ich?</summary>
-            <p>Im Programm rechnen sie mit ein bis zwei Stunden am Tag, bei mir ist es circa eine Stunde.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Brauche ich Vorwissen?</summary>
-            <p>Nein. Im Programm fängst du bei den Grundlagen zu Instagram an, und wenn du irgendwo hängst, fragst du im Live-Call nach, so hab ich's auch gemacht.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ EXTRA-LINKS (in js/main.js einstellbar) ============ -->
     <section class="extras section" id="extras" hidden>
       <div class="section__inner">
-        <p class="section__eyebrow reveal"><span class="eyebrow-line"></span>MEHR VON MIR</p>
         <h2 class="section__title reveal" data-delay="100">TIPPS, TRICKS <span class="grad">&amp; MEHR.</span></h2>
         <div class="extras__grid" id="extrasGrid"></div>
       </div>
@@ -636,7 +560,6 @@
     <!-- ============ FINAL CTA ============ -->
     <section class="cta section" id="angebot" data-sparks="hero">
       <div class="section__inner cta__inner">
-        <p class="section__eyebrow reveal"><span class="eyebrow-line"></span>DIESER EINE GEDANKE</p>
         <!-- Überschrift aus Julians eigenem Satz (Kapitel 01), zur Wahl für Julian; vorher
              „SCHAU DIR DAS IN RUHE AN.“, das gab keinen Grund -->
         <h2 class="cta__title reveal" data-delay="100">
@@ -645,15 +568,23 @@
         <p class="section__lead reveal" data-delay="200" id="ctaLead">
           2025 hab ich mich noch oft gefragt, wie ich meine Familie über die Runden bringen soll. Heute ist dieser Druck weg.
         </p>
-        <!-- Vor dem Klick: wer im Video spricht, dass es kostenlos ist und was danach kommt
-             (der Funnel ist ein Eignungstest mit sechs Klickfragen, dann Vorname und E-Mail) -->
-        <div class="offer offer--center reveal" data-delay="250" data-offer="abschluss">
-          <p class="offer__who">Im Video erklären dir Jacky und Julez, wie das System aufgebaut ist, die beiden haben es gebaut.</p>
-          <p class="offer__steps">Nach dem Klick kommen sechs Fragen zum Anklicken, dann trägst du deinen Vornamen und deine E-Mail ein und kriegst das Video, und das kostet dich alles nichts. Wenn es für dich passt, kannst du dich danach für ein persönliches Gespräch entscheiden.</p>
-          <a href="https://julians-way.de/videotraining/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=julians-way&amp;utm_content=abschluss" id="ctaFunnel" class="btn btn--gold btn--big btn--magnetic offer__main" target="_blank" rel="noopener sponsored">
+        <!-- Vor dem Klick: wer im Video spricht, dass es nichts kostet, was danach kommt -->
+        <div class="offer offer--center reveal" data-offer="abschluss">
+          <div class="offer__video">
+            <p>Im Video erklärt dir Jacky, wie das System aufgebaut ist. Das und die 7 Fragen davor
+              kosten dich nichts, und wenn es für dich passt, kannst du dich danach für ein
+              persönliches Gespräch entscheiden.</p>
+            <ol class="offer__steps">
+              <li><strong>7 Fragen anklicken</strong> Das dauert ungefähr eine Minute.</li>
+              <li><strong>Vorname und E-Mail eintragen</strong> Dann wird das Video frei.</li>
+              <li><strong>Video anschauen</strong> Das geht ungefähr 14 Minuten.</li>
+            </ol>
+          </div>
+          <p class="offer__facts" hidden></p>
+          <a href="https://go.thesecretcreators.com/startehier-a/?utm_source=recsJErrJAYNx46PE&amp;utm_medium=affiliate&amp;utm_campaign=startehier-a&amp;utm_content=abschluss&amp;utm_term=organic&amp;aff=recsJErrJAYNx46PE" class="btn btn--gold btn--big btn--magnetic offer__main" target="_blank" rel="noopener sponsored">
             Zu den Fragen und zum Video* <span class="btn__arrow">→</span>
           </a>
-          <a href="https://julians-way.de/videotraining/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=julians-way&amp;utm_content=abschluss-event" id="ctaAlt" class="offer__alt" target="_blank" rel="noopener sponsored" hidden>
+          <a href="https://go.thesecretcreators.com/startehier-a/?utm_source=recsJErrJAYNx46PE&amp;utm_medium=affiliate&amp;utm_campaign=startehier-a&amp;utm_content=abschluss-event&amp;utm_term=organic&amp;aff=recsJErrJAYNx46PE" class="offer__alt" target="_blank" rel="noopener sponsored" hidden>
             Oder schau dir zuerst das Video an* →
           </a>
         </div>

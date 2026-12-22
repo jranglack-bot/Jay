@@ -38,18 +38,14 @@
     eventReplay: "",
     links: [],
   };
+  // Julians Werbelink zu den Fragen und zum Video (von ihm am 20.12.2026, vorher
+  // julians-way.de/videotraining). An utm_source und aff hängt die Zuordnung zu ihm.
   const FUNNEL_URL =
-    "https://julians-way.de/videotraining/?utm_source=instagram&utm_medium=bio&utm_campaign=julians-way";
-  // Eigener utm_content je Knopf: zeigt in der Auswertung des Funnels, welcher Knopf
-  // die Anmeldungen bringt. Zu den Fragen und zum Video: scb, geschichte, abschluss.
-  // Steht ein Live-Event an, ist das Video nur die zweite Möglichkeit unter dem Knopf:
-  // scb-event, geschichte-event, abschluss-event.
-  const funnelUrl = (knopf) => FUNNEL_URL + "&utm_content=" + knopf;
-  // Anmeldung zum Live-Event, mit eigenem utm_content je Knopf: event (Event-Abschnitt),
-  // event-scb, event-geschichte, event-abschluss, event-leiste (Streifen unten). Steht im
-  // Link schon ein utm_content (Julians Link bringt "instagram-bio" mit), wird nur dieser
-  // eine Wert ersetzt, alles andere bleibt genau so (Briefing 19.11.2026).
-  const eventUrl = (url, knopf) => {
+    "https://go.thesecretcreators.com/startehier-a/?utm_source=recsJErrJAYNx46PE&utm_medium=affiliate&utm_campaign=startehier-a&utm_content=sonstiges&utm_term=organic&aff=recsJErrJAYNx46PE";
+  // Eigener utm_content je Knopf, damit man sieht, welcher Knopf klickt. Steht im Link
+  // schon ein utm_content (Julians Links bringen "sonstiges" oder "instagram-story" mit),
+  // wird nur dieser eine Wert ersetzt, alles andere bleibt genau so (Briefing 19.11.2026).
+  const mitKnopf = (url, knopf) => {
     try {
       const u = new URL(url);
       u.searchParams.set("utm_content", knopf);
@@ -58,6 +54,13 @@
       return url;
     }
   };
+  // Zu den Fragen und zum Video: scb, geschichte, abschluss. Steht ein Live-Event an, ist
+  // das Video nur die zweite Möglichkeit unter dem Knopf: scb-event, geschichte-event,
+  // abschluss-event. Dieselben Links stehen ohne Skript im HTML.
+  const funnelUrl = (knopf) => mitKnopf(FUNNEL_URL, knopf);
+  // Anmeldung zum Live-Event: event (Event-Abschnitt), event-scb, event-geschichte,
+  // event-abschluss, event-leiste (Streifen unten).
+  const eventUrl = mitKnopf;
 
   const $ = (sel) => document.querySelector(sel);
   // CSS-Variable nur schreiben, wenn sich der Wert ändert: spart dem Browser bei jedem
@@ -117,9 +120,8 @@
       const name = box.dataset.offer;
       const main = box.querySelector(".offer__main");
       const alt = box.querySelector(".offer__alt");
-      const who = box.querySelector(".offer__who");
-      const steps = box.querySelector(".offer__steps");
-      if (box.funnelSteps === undefined) box.funnelSteps = steps.textContent;
+      const video = box.querySelector(".offer__video"); // was im Video vorkommt und der Ablauf
+      const facts = box.querySelector(".offer__facts"); // Termin des Live-Events in einer Zeile
       if (box.funnelAlt === undefined) box.funnelAlt = alt.innerHTML;
       // data-event="zweite" (#gewartet): Der Absatz darüber verspricht das Video, deshalb
       // bleibt es dort auch im Event-Modus vorne, und das Event steht leiser darunter.
@@ -128,14 +130,13 @@
       if (eventVorne) {
         main.href = eventUrl(c.webinarUrl, "event-" + name);
         main.innerHTML = (live ? "Jetzt live dazukommen*" : "Kostenlos Platz sichern*") + ' <span class="btn__arrow">→</span>';
-        steps.textContent = eventText;
+        facts.textContent = eventText;
         alt.href = funnelUrl(name + "-event");
         alt.innerHTML = box.funnelAlt;
       } else {
         // Video vorne; im Event-Modus mit eigenem Messwert (geschichte-event)
         main.href = funnelUrl(eventDarunter ? name + "-event" : name);
         main.innerHTML = 'Zu den Fragen und zum Video* <span class="btn__arrow">→</span>';
-        steps.textContent = box.funnelSteps;
         if (eventDarunter) {
           alt.href = eventUrl(c.webinarUrl, "event-" + name);
           alt.textContent = live ? "Jetzt live dazukommen* →" : "Zum Live-Event anmelden* →";
@@ -144,10 +145,10 @@
           alt.innerHTML = box.funnelAlt;
         }
       }
-      // Im Event-Modus ist der Text vor dem Event-Knopf eine kurze Faktenzeile
-      steps.classList.toggle("offer__steps--facts", eventVorne);
+      // Vor dem Event-Knopf steht nur eine kurze Faktenzeile, der Ablauf gehört zum Video
+      video.hidden = eventVorne;
+      facts.hidden = !eventVorne;
       alt.hidden = !c.eventActive;
-      if (who) who.hidden = c.eventActive; // der Satz beschreibt das Video, nicht das Event
     });
   }
 
@@ -254,7 +255,7 @@
       $(".hero").after(webinarSec);
     } else {
       heroLink.href = "#scb";
-      heroLink.innerHTML = 'Was ist das SCB-System? <span class="btn__arrow btn__arrow--down">↓</span>';
+      heroLink.innerHTML = 'Zeig mir, wie das geht <span class="btn__arrow btn__arrow--down">↓</span>';
       // Event-Sektion zurück an ihren Platz (vor die finale CTA)
       $("#angebot").before(webinarSec);
     }
@@ -385,41 +386,6 @@
     { threshold: 0.15 }
   );
   revealEls.forEach((el) => io.observe(el));
-
-  /* ---------- Zähler-Animation ---------- */
-  const counters = document.querySelectorAll(".stat__num");
-  const cio = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        cio.unobserve(e.target);
-        const el = e.target;
-        const target = +el.dataset.count;
-        const suffix = el.dataset.suffix || "";
-        const t0 = performance.now();
-        const dur = 1600;
-        (function tick(t) {
-          const p = Math.min((t - t0) / dur, 1);
-          const eased = 1 - Math.pow(1 - p, 4);
-          el.textContent = Math.round(target * eased) + suffix;
-          if (p < 1) requestAnimationFrame(tick);
-        })(t0);
-      });
-    },
-    { threshold: 0.6 }
-  );
-  counters.forEach((el) => cio.observe(el));
-
-  /* ---------- Timeline-Fortschritt ---------- */
-  const tlLine = $("#timelineLine");
-  if (tlLine) {
-    addEventListener("scroll", () => {
-      const r = tlLine.parentElement.getBoundingClientRect();
-      const vh = innerHeight;
-      const progress = Math.min(Math.max((vh * 0.75 - r.top) / r.height, 0), 1);
-      tlLine.style.setProperty("--progress", progress.toFixed(3));
-    }, { passive: true });
-  }
 
   /* ---------- Überschriften, die beim Scrollen von der Seite hereinfließen ----------
      data-flow="left" kommt von links, "right" von rechts. Die Bewegung hängt direkt an
@@ -972,135 +938,6 @@
     });
   }
 
-  /* ---------- KI-Tools-Szene ----------
-     Abschnitt 330vh, Inhalt klebt. Scrollfortschritt p von 0 bis 1: Erst kreisen die drei
-     Chips ums Handy (auch im Stand). Ab 0,1 dockt i10x an und der Text schreibt sich, ab
-     0,38 Higgsfield (Video erscheint, ein Scan legt den neuen Hintergrund drüber), ab 0,64
-     ChatPlace (Kommentar mit Keyword, die Nachricht mit dem PDF fliegt raus). Ab 0,9 ist
-     alles fertig, am Handy erscheint dann der Knopf „Zu meinen Tools“. Rückwärts genauso. */
-  const toolScene = $("#ki-tools");
-  if (toolScene && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const tsStage = toolScene.querySelector(".toolscene__stage");
-    const chips = [...toolScene.querySelectorAll(".ts__chip")];
-    const tItems = [...toolScene.querySelectorAll(".ts__legend li")];
-    const START = [0.1, 0.38, 0.64]; // ab hier dockt Chip i an
-    const DOCK = [[-0.78, -0.34], [0.78, -0.02], [-0.78, 0.3]]; // in Handybreiten/-höhen
-    const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
-    const seg = (p, a, b) => clamp01((p - a) / (b - a));
-    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const follow = matchMedia("(pointer: coarse)").matches ? 0.24 : 0.14;
-    let pw = 180;
-    let ph = 360;
-    let half = 400;
-    let target = 0;
-    let shown = 0;
-    let near = false;
-    let raf = 0;
-    let step = -2;
-    let lastW = 0;
-    let lastH = 0;
-
-    toolScene.classList.add("is-live");
-
-    const size = () => {
-      if (Math.abs(innerWidth - lastW) < 1 && Math.abs(innerHeight - lastH) < 120) return;
-      lastW = innerWidth;
-      lastH = innerHeight;
-      const r = tsStage.getBoundingClientRect();
-      half = (innerWidth <= 900 ? innerWidth : r.width) / 2;
-      // Chips kreisen gut eine halbe Handyhöhe über und unter der Mitte
-      pw = Math.round(Math.max(110, Math.min(210, (r.height - 40) / 2.4, half * 0.76)));
-      ph = pw * 2;
-      toolScene.style.setProperty("--pw", pw + "px");
-      chips.forEach((c) => (c.w = c.offsetWidth));
-      step = -2;
-    };
-
-    const render = (p, time) => {
-      chips.forEach((c, i) => {
-        const lim = half - c.w / 2 - 8; // nie über den Bildschirmrand hinaus
-        // Kreisbahn wie ein schräger Ring: unten vor dem Handy, oben dahinter
-        const ang = time * 0.45 + i * ((Math.PI * 2) / 3);
-        const depth = Math.sin(ang);
-        const ox = Math.cos(ang) * Math.min(pw * 1.05, lim);
-        const oy = depth * ph * 0.42;
-        const os = 0.82 + 0.18 * (depth + 1) / 2;
-        const d = ease(seg(p, START[i], START[i] + 0.1));
-        const dx = Math.sign(DOCK[i][0]) * Math.min(Math.abs(DOCK[i][0]) * pw, lim);
-        setVar(c, "--cx", lerp(ox, dx, d).toFixed(1) + "px");
-        setVar(c, "--cy", lerp(oy, DOCK[i][1] * ph, d).toFixed(1) + "px");
-        setVar(c, "--cs", lerp(os, 1, d).toFixed(3));
-        c.style.opacity = lerp(0.55 + 0.45 * (depth + 1) / 2, 1, d).toFixed(3);
-        c.style.zIndex = d > 0.5 || depth > 0 ? 5 : 2;
-        c.classList.toggle("is-docked", d > 0.97);
-      });
-      const a1 = seg(p, 0.18, 0.36); // i10x schreibt
-      setVar(toolScene, "--t1", seg(a1, 0, 0.4).toFixed(3));
-      setVar(toolScene, "--t2", seg(a1, 0.25, 0.6).toFixed(3));
-      setVar(toolScene, "--t3", seg(a1, 0.5, 0.8).toFixed(3));
-      setVar(toolScene, "--t4", seg(a1, 0.7, 1).toFixed(3));
-      const a2 = seg(p, 0.46, 0.62); // Higgsfield: Video, dann Scan
-      const k = seg(a2, 0.3, 1);
-      setVar(toolScene, "--v", seg(a2, 0, 0.3).toFixed(3));
-      setVar(toolScene, "--k", k.toFixed(3));
-      setVar(toolScene, "--so", Math.sin(k * Math.PI).toFixed(3));
-      const a3 = seg(p, 0.72, 0.9); // ChatPlace: Kommentar, dann Nachricht
-      setVar(toolScene, "--c", seg(a3, 0, 0.3).toFixed(3));
-      setVar(toolScene, "--m", ease(seg(a3, 0.35, 1)).toFixed(3));
-
-      const s = p >= START[2] ? 2 : p >= START[1] ? 1 : p >= START[0] ? 0 : -1;
-      if (s !== step) {
-        step = s;
-        tItems.forEach((it, i) => {
-          it.classList.toggle("is-active", i === s);
-          it.classList.toggle("is-done", i < s);
-        });
-      }
-      toolScene.classList.toggle("is-done", p >= 0.9);
-    };
-
-    const progress = () => {
-      const r = toolScene.getBoundingClientRect();
-      return clamp01(-r.top / Math.max(r.height - innerHeight, 1));
-    };
-
-    // Läuft nur, solange die Szene in der Nähe ist: Chips kreisen, Scrollwert läuft weich nach
-    const loop = (now) => {
-      const d = target - shown;
-      shown = Math.abs(d) < 0.0005 ? target : shown + d * follow;
-      render(shown, now / 1000);
-      raf = near ? requestAnimationFrame(loop) : 0;
-    };
-
-    new IntersectionObserver(
-      (entries) => {
-        near = entries[0].isIntersecting;
-        toolScene.classList.toggle("is-near", near);
-        if (near && !raf) {
-          target = shown = progress();
-          raf = requestAnimationFrame(loop);
-        }
-      },
-      { rootMargin: "30% 0px" }
-    ).observe(toolScene);
-
-    size();
-    target = shown = progress();
-    render(shown, performance.now() / 1000);
-    addEventListener("scroll", () => {
-      if (near) target = progress();
-    }, { passive: true });
-    addEventListener("resize", () => {
-      size();
-      target = progress();
-    });
-    if (document.fonts) document.fonts.ready.then(() => {
-      lastW = 0;
-      size();
-    });
-  }
-
   /* ---------- Fächer der Anleitungen ----------
      Die vier PDF-Karten liegen als Stapel, solange der Block unten am Rand steht, und
      fächern auf, je weiter er ins Bild kommt. Hochscrollen schiebt sie wieder zusammen. */
@@ -1124,76 +961,6 @@
     updateFan();
   }
 
-  /* ---------- 3D-Karussell: Ergebnisse ----------
-     Dreht sich automatisch im Kreis, vorderstes Bild scharf und hell,
-     die übrigen abgedunkelt dahinter. Hover pausiert, Punkte springen. */
-  const proofCarousel = $("#proofCarousel");
-  // Ab 3 Bildern als Karussell, darunter bleibt das normale Raster
-  if (
-    proofCarousel &&
-    $("#carouselRing").children.length >= 3 &&
-    !matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    const ring = $("#carouselRing");
-    const cards = [...ring.children];
-    const N = cards.length;
-    const step = 360 / N;
-    const dotsBox = $("#carouselDots");
-    let angle = 0;
-    let timer = null;
-
-    proofCarousel.classList.add("carousel--3d");
-
-    const dots = cards.map((_, i) => {
-      const d = document.createElement("button");
-      d.className = "carousel__dot";
-      d.setAttribute("aria-label", "Ergebnis " + (i + 1) + " anzeigen");
-      d.addEventListener("click", () => {
-        angle = -i * step;
-        update();
-        restart();
-      });
-      dotsBox.appendChild(d);
-      return d;
-    });
-
-    const layout = () => {
-      const w = Math.min(proofCarousel.offsetWidth * 0.55, 340);
-      const radius = Math.round((w / 2 / Math.tan(Math.PI / N)) * 1.3);
-      const cardH = Math.round(w * (1124 / 900) + 56);
-      // Das vordere Bild wird durch die Perspektive optisch größer —
-      // Bühne höher machen und Karten mittig setzen, damit nichts überlappt
-      const stageH = Math.round(cardH * 1.3);
-      const topOffset = Math.round((stageH - cardH) / 2);
-      proofCarousel.style.setProperty("--cardW", w + "px");
-      ring.parentElement.style.height = stageH + "px";
-      cards.forEach((c, i) => {
-        c.style.top = topOffset + "px";
-        c.style.transform = `rotateY(${step * i}deg) translateZ(${radius}px)`;
-      });
-    };
-
-    const update = () => {
-      ring.style.transform = `rotateY(${angle}deg)`;
-      const active = ((Math.round(-angle / step) % N) + N) % N;
-      cards.forEach((c, i) => c.classList.toggle("is-front", i === active));
-      dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
-    };
-
-    const restart = () => {
-      clearInterval(timer);
-      timer = setInterval(() => {
-        angle -= step;
-        update();
-      }, 2300);
-    };
-
-    layout();
-    update();
-    restart();
-    addEventListener("resize", layout);
-  }
-
   /* ---------- Karten-Spotlight ---------- */
   document.querySelectorAll(".card").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
@@ -1215,17 +982,6 @@
       btn.addEventListener("pointerleave", () => (btn.style.transform = ""));
     });
 
-    /* ---------- Portrait-Tilt ---------- */
-    const portrait = $("#portrait");
-    if (portrait) {
-      portrait.addEventListener("pointermove", (e) => {
-        const r = portrait.getBoundingClientRect();
-        const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
-        portrait.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      });
-      portrait.addEventListener("pointerleave", () => (portrait.style.transform = ""));
-    }
   }
 
   /* Gold-Funken im Hero und in anderen Abschnitten: js/sparks.js (data-sparks) */
@@ -1305,27 +1061,6 @@
     }).observe(marquee);
   }
 
-  /* ---------- Foto im Hero wandert beim Scrollen leicht im Rahmen ----------
-     Funktioniert ohne Maus, also auch am Handy. Der langsame Zoom (CSS) gibt dafür Rand. */
-  const pan = $(".portrait__pan");
-  if (pan && !reducedMotion) {
-    let panTicking = false;
-    const updatePan = () => {
-      panTicking = false;
-      const r = pan.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const d = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      pan.style.transform = "translate3d(0," + (Math.max(-1, Math.min(1, d)) * -10).toFixed(1) + "px,0)";
-    };
-    addEventListener("scroll", () => {
-      if (!panTicking) {
-        panTicking = true;
-        requestAnimationFrame(updatePan);
-      }
-    }, { passive: true });
-    updatePan();
-  }
-
   /* ---------- Hero tritt beim Wegscrollen zurück (nur breite Bildschirme) ----------
      Text zieht etwas schneller nach oben und blendet aus, das Foto bleibt etwas zurück. */
   const heroContent = $(".hero__content");
@@ -1354,82 +1089,8 @@
     updateHero();
   }
 
-  /* ---------- Hero-Foto zoomt am Handy über die ganze Seite herein ----------
-     Julian, 06.10.2026: Am Handy sieht man oben erst nur den Text. Beim Runterscrollen
-     erscheint das Foto leicht durchsichtig und groß über dem ganzen Bildschirm, zoomt dann
-     in seinen Rahmen und ist erst dort klar zu sehen. Hochscrollen spielt es rückwärts ab.
-     Das große Foto liegt hinter dem Text, damit Text und Knöpfe lesbar bleiben.
-     Nur im Handy-Layout (bis 900 px, Foto unter dem Text); am Computer steht das Foto neben
-     dem Text und bleibt wie es ist. Bewegt wird nur das Foto (.portrait__clip), Rahmen und
-     Funken blenden zum Schluss ein. Ohne Skript und mit reduzierter Bewegung: wie bisher. */
-  const zPortrait = $("#portrait");
-  const zClip = zPortrait && zPortrait.querySelector(".portrait__clip");
-  const zVisual = $(".hero__visual");
-  const zHero = $(".hero");
-  if (zClip && zVisual && zHero && !reducedMotion) {
-    const FADE = 0.15; // erstes Stück Scrollweg: Foto taucht durchsichtig auf
-    const START_OPACITY = 0.35; // so durchsichtig liegt es anfangs über der Seite
-    const LAND_AT = 0.55; // fertig, wenn die Fotomitte bei 55 % der Bildschirmhöhe ist
-    const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    let zOn = false;
-    let zTicking = false;
-    const zReset = () => {
-      zClip.style.transform = zClip.style.opacity = "";
-      zClip.varCache = null;
-      zPortrait.style.removeProperty("--hz-ui");
-      zPortrait.varCache = null;
-    };
-    const updateZoom = () => {
-      zTicking = false;
-      const mobile = innerWidth <= 900;
-      if (mobile !== zOn) {
-        zOn = mobile;
-        zHero.classList.toggle("hero--zoomfx", mobile);
-        zVisual.classList.toggle("is-zoomfx", mobile);
-        zPortrait.classList.toggle("is-zoomfx", mobile);
-        if (!mobile) zReset();
-      }
-      if (!mobile) return;
-      // .portrait selbst wird nicht verschoben: seine Lage ist der Platz des Fotos im Rahmen
-      const r = zPortrait.getBoundingClientRect();
-      const vw = innerWidth;
-      const vh = innerHeight;
-      const cy = r.top + r.height / 2;
-      const range = Math.max(cy + scrollY - vh * LAND_AT, vh * 0.35);
-      const q = clamp01(scrollY / range);
-      if (q >= 1 || r.bottom < -vh) {
-        setVar(zClip, "transform", "translateZ(0)"); // wie im CSS: Safari behält die Rundung
-        setVar(zClip, "opacity", "1");
-        setVar(zPortrait, "--hz-ui", "1");
-        return;
-      }
-      const shown = clamp01(q / FADE);
-      const e = ease(clamp01((q - FADE) / (1 - FADE)));
-      const k = 1 - e;
-      // Anfangs so groß, dass es den ganzen Bildschirm bedeckt, mittig im Bild
-      const big = Math.max(vw / r.width, vh / r.height) * 1.05;
-      const sc = 1 + (big - 1) * k;
-      const dx = (vw / 2 - (r.left + r.width / 2)) * k;
-      const dy = (vh / 2 - cy) * k;
-      setVar(zClip, "transform", "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")");
-      setVar(zClip, "opacity", (shown * (START_OPACITY + (1 - START_OPACITY) * e)).toFixed(3));
-      setVar(zPortrait, "--hz-ui", clamp01((e - 0.7) / 0.3).toFixed(3));
-    };
-    const onZoomScroll = () => {
-      if (!zTicking) {
-        zTicking = true;
-        requestAnimationFrame(updateZoom);
-      }
-    };
-    addEventListener("scroll", onZoomScroll, { passive: true });
-    addEventListener("resize", onZoomScroll);
-    updateZoom();
-  }
-
   /* ---------- Belege vergrößern ----------
-     Die Belege in „Mein Weg“ sind bewusst klein (Karte im Gold-Rahmen, am Handy höchstens
-     eine halbe Bildschirmhöhe). Antippen zeigt das Bild groß, noch mal antippen oder Esc
+     Die Mails in #ergebnisse. Antippen zeigt das Bild groß, noch mal antippen oder Esc
      schließt es wieder. Ohne Skript bleibt es bei der kleinen Karte. */
   const zoomBox = $("#lightbox");
   if (zoomBox && zoomBox.showModal) {
